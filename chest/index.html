@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Reward Chests</title>
+
+  <link
+    rel="stylesheet"
+    href="./style.css"
+  >
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       REWARD CHESTS WIDGET
+       OBS OVERLAY
+  ====================================================== -->
+
+  <main
+    id="chest-widget"
+    class="chest-widget"
+  >
+
+
+    <!-- ===================================================
+         CHESTS AREA
+    ==================================================== -->
+
+    <section
+      id="chests-container"
+      class="chests-container"
+    >
+
+
+      <!-- =================================================
+           COMMON CHEST
+      ================================================== -->
+
+      <article
+        id="chest-common"
+        class="chest-card chest-common"
+        data-chest="common"
+      >
+
+        <!-- GLOW -->
+
+        <div
+          class="chest-glow"
+          aria-hidden="true"
+        ></div>
+
+
+        <!-- RARITY -->
+
+        <div class="rarity-header">
+
+          <span class="rarity-dot"></span>
+
+          <span class="rarity-name">
+            COMMON
+          </span>
+
+        </div>
+
+
+        <!-- CHEST -->
+
+        <div class="chest-wrapper">
+
+          <div class="chest">
+
+            <!-- CHEST LID -->
+
+            <div class="chest-lid">
+
+              <div class="chest-lid-front"></div>
+
+              <div class="chest-lid-highlight"></div>
+
+            </div>
+
+
+            <!-- CHEST BODY -->
+
+            <div class="chest-body">
+
+              <div class="chest-body-front"></div>
+
+              <div class="chest-lock">
+
+                <span></span>
+
+              </div>
+
+            </div>
+
+
+            <!-- LIGHT FROM INSIDE -->
+
+            <div class="chest-light"></div>
+
+          </div>
+
+        </div>
+
+
+        <!-- LABEL -->
+
+        <div class="chest-label">
+
+          <strong>
+            Common Chest
+          </strong>
+
+          <span>
+            Common Reward
+          </span>
+
+        </div>
+
+      </article>
+
+
+
+      <!-- =================================================
+           RARE CHEST
+      ================================================== -->
+
+      <article
+        id="chest-rare"
+        class="chest-card chest-rare"
+        data-chest="rare"
+      >
+
+        <div
+          class="chest-glow"
+          aria-hidden="true"
+        ></div>
+
+
+        <div class="rarity-header">
+
+          <span class="rarity-dot"></span>
+
+          <span class="rarity-name">
+            RARE
+          </span>
+
+        </div>
+
+
+        <div class="chest-wrapper">
+
+          <div class="chest">
+
+            <div class="chest-lid">
+
+              <div class="chest-lid-front"></div>
+
+              <div class="chest-lid-highlight"></div>
+
+            </div>
+
+
+            <div class="chest-body">
+
+              <div class="chest-body-front"></div>
+
+              <div class="chest-lock">
+
+                <span></span>
+
+              </div>
+
+            </div>
+
+
+            <div class="chest-light"></div>
+
+          </div>
+
+        </div>
+
+
+        <div class="chest-label">
+
+          <strong>
+            Rare Chest
+          </strong>
+
+          <span>
+            Rare Reward
+          </span>
+
+        </div>
+
+      </article>
+
+
+
+      <!-- =================================================
+           EPIC CHEST
+      ================================================== -->
+
+      <article
+        id="chest-epic"
+        class="chest-card chest-epic"
+        data-chest="epic"
+      >
+
+        <div
+          class="chest-glow"
+          aria-hidden="true"
+        ></div>
+
+
+        <div class="rarity-header">
+
+          <span class="rarity-dot"></span>
+
+          <span class="rarity-name">
+            EPIC
+          </span>
+
+        </div>
+
+
+        <div class="chest-wrapper">
+
+          <div class="chest">
+
+            <div class="chest-lid">
+
+              <div class="chest-lid-front"></div>
+
+              <div class="chest-lid-highlight"></div>
+
+            </div>
+
+
+            <div class="chest-body">
+
+              <div class="chest-body-front"></div>
+
+              <div class="chest-lock">
+
+                <span></span>
+
+              </div>
+
+            </div>
+
+
+            <div class="chest-light"></div>
+
+          </div>
+
+        </div>
+
+
+        <div class="chest-label">
+
+          <strong>
+            Epic Chest
+          </strong>
+
+          <span>
+            Epic Reward
+          </span>
+
+        </div>
+
+      </article>
+
+
+
+      <!-- =================================================
+           LEGENDARY CHEST
+      ================================================== -->
+
+      <article
+        id="chest-legendary"
+        class="chest-card chest-legendary"
+        data-chest="legendary"
+      >
+
+        <div
+          class="chest-glow"
+          aria-hidden="true"
+        ></div>
+
+
+        <div class="rarity-header">
+
+          <span class="rarity-dot"></span>
+
+          <span class="rarity-name">
+            LEGENDARY
+          </span>
+
+        </div>
+
+
+        <div class="chest-wrapper">
+
+          <div class="chest">
+
+            <div class="chest-lid">
+
+              <div class="chest-lid-front"></div>
+
+              <div class="chest-lid-highlight"></div>
+
+            </div>
+
+
+            <div class="chest-body">
+
+              <div class="chest-body-front"></div>
+
+              <div class="chest-lock legendary-lock">
+
+                <span></span>
+
+              </div>
+
+            </div>
+
+
+            <div class="chest-light"></div>
+
+          </div>
+
+        </div>
+
+
+        <div class="chest-label">
+
+          <strong>
+            Legendary Chest
+          </strong>
+
+          <span>
+            Legendary Reward
+          </span>
+
+        </div>
+
+      </article>
+
+
+    </section>
+
+
+
+    <!-- ===================================================
+         REWARD / TASK RESULT
+         
+         Este elemento aparecerá en el centro del OBS
+         después de abrir un cofre.
+    ==================================================== -->
+
+    <section
+      id="reward-overlay"
+      class="reward-overlay"
+      aria-hidden="true"
+    >
+
+
+      <!-- BACKDROP -->
+
+      <div class="reward-backdrop"></div>
+
+
+      <!-- REWARD CARD -->
+
+      <div
+        id="reward-card"
+        class="reward-card"
+      >
+
+
+        <!-- TOP -->
+
+        <div class="reward-top">
+
+          <span
+            id="reward-rarity"
+            class="reward-rarity"
+          >
+            RARE
+          </span>
+
+        </div>
+
+
+        <!-- ICON -->
+
+        <div
+          id="reward-icon"
+          class="reward-icon"
+        >
+          ★
+        </div>
+
+
+        <!-- SMALL TITLE -->
+
+        <span class="reward-label">
+          YOUR TASK
+        </span>
+
+
+        <!-- RANDOM TASK -->
+
+        <div
+          id="reward-task"
+          class="reward-task"
+        >
+          Smile!
+        </div>
+
+
+        <!-- DECORATION -->
+
+        <div
+          class="reward-decoration"
+          aria-hidden="true"
+        >
+
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </div>
+
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         PARTICLES
+         
+         El JavaScript podrá crear partículas aquí
+         cuando se abra un cofre.
+    ==================================================== -->
+
+    <div
+      id="particles-container"
+      class="particles-container"
+      aria-hidden="true"
+    ></div>
+
+
+
+    <!-- ===================================================
+         CONNECTION STATUS
+
+         Será muy pequeño/discreto.
+         Principalmente útil para comprobar que el
+         Browser Source está conectado al servidor.
+    ==================================================== -->
+
+    <div
+      id="connection-indicator"
+      class="connection-indicator"
+    >
+
+      <span
+        id="connection-dot"
+        class="connection-dot"
+      ></span>
+
+      <span
+        id="connection-status"
+        class="connection-status"
+      >
+        OFFLINE
+      </span>
+
+    </div>
+
+
+  </main>
+
+
+
+  <!-- =====================================================
+       AUDIO PLACEHOLDERS
+
+       Luego podremos asignar distintos efectos:
+       - apertura
+       - rare
+       - epic
+       - legendary
+  ====================================================== -->
+
+  <audio
+    id="chestOpenSound"
+    preload="auto"
+  ></audio>
+
+  <audio
+    id="rewardSound"
+    preload="auto"
+  ></audio>
+
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script src="./script.js"></script>
+
+
+</body>
+
+</html>

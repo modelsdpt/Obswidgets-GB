@@ -1,0 +1,1755 @@
+/* =========================================================
+   REWARD CHESTS WIDGET
+   OBS OVERLAY
+   style.css
+   ========================================================= */
+
+
+/* =========================================================
+   1. VARIABLES
+   ========================================================= */
+
+:root {
+
+  /* COMMON */
+  --common-main: #bfc4cc;
+  --common-soft: #e5e7eb;
+  --common-dark: #5f6670;
+  --common-glow: rgba(190, 196, 204, 0.75);
+
+  /* RARE */
+  --rare-main: #3b82f6;
+  --rare-soft: #60a5fa;
+  --rare-dark: #1e3a8a;
+  --rare-glow: rgba(59, 130, 246, 0.85);
+
+  /* EPIC */
+  --epic-main: #a855f7;
+  --epic-soft: #c084fc;
+  --epic-dark: #581c87;
+  --epic-glow: rgba(168, 85, 247, 0.85);
+
+  /* LEGENDARY */
+  --legendary-main: #f5b942;
+  --legendary-soft: #ffd76b;
+  --legendary-dark: #9a5c00;
+  --legendary-glow: rgba(245, 185, 66, 0.9);
+
+  /* BASE */
+  --panel-dark: #11141a;
+  --panel-mid: #1b2028;
+  --panel-light: #2a303a;
+
+  --text-main: #ffffff;
+  --text-soft: #adb5c2;
+
+}
+
+
+/* =========================================================
+   2. RESET
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  background: transparent;
+}
+
+body {
+  font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  color: var(--text-main);
+}
+
+
+/* =========================================================
+   3. MAIN WIDGET
+   ========================================================= */
+
+.chest-widget {
+  position: relative;
+
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: center;
+
+  padding:
+    20px
+    26px
+    34px;
+
+  overflow: hidden;
+
+  background: transparent;
+}
+
+
+/* =========================================================
+   4. CHESTS CONTAINER
+   ========================================================= */
+
+.chests-container {
+  position: relative;
+
+  z-index: 5;
+
+  width: min(
+    1500px,
+    96vw
+  );
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 18px;
+
+  align-items: end;
+}
+
+
+/* =========================================================
+   5. CHEST CARD
+   ========================================================= */
+
+.chest-card {
+  --rarity-main: var(--common-main);
+  --rarity-soft: var(--common-soft);
+  --rarity-dark: var(--common-dark);
+  --rarity-glow: var(--common-glow);
+
+  position: relative;
+
+  min-width: 0;
+
+  padding:
+    15px
+    14px
+    17px;
+
+  overflow: visible;
+
+  border:
+    2px
+    solid
+    var(--rarity-main);
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(31, 36, 45, 0.94),
+      rgba(12, 15, 20, 0.97)
+    );
+
+  box-shadow:
+    0 0 10px var(--rarity-glow),
+    0 0 25px rgba(0, 0, 0, 0.65),
+    inset 0 0 18px rgba(255, 255, 255, 0.025);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+
+/* =========================================================
+   6. RARITY COLORS
+   ========================================================= */
+
+.chest-common {
+  --rarity-main: var(--common-main);
+  --rarity-soft: var(--common-soft);
+  --rarity-dark: var(--common-dark);
+  --rarity-glow: var(--common-glow);
+}
+
+.chest-rare {
+  --rarity-main: var(--rare-main);
+  --rarity-soft: var(--rare-soft);
+  --rarity-dark: var(--rare-dark);
+  --rarity-glow: var(--rare-glow);
+}
+
+.chest-epic {
+  --rarity-main: var(--epic-main);
+  --rarity-soft: var(--epic-soft);
+  --rarity-dark: var(--epic-dark);
+  --rarity-glow: var(--epic-glow);
+}
+
+.chest-legendary {
+  --rarity-main: var(--legendary-main);
+  --rarity-soft: var(--legendary-soft);
+  --rarity-dark: var(--legendary-dark);
+  --rarity-glow: var(--legendary-glow);
+}
+
+
+/* =========================================================
+   7. CARD GLOW
+   ========================================================= */
+
+.chest-glow {
+  position: absolute;
+
+  inset: -15px;
+
+  z-index: -1;
+
+  border-radius: 28px;
+
+  opacity: 0.24;
+
+  filter:
+    blur(22px);
+
+  background:
+    var(--rarity-main);
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.25s ease,
+    filter 0.25s ease;
+}
+
+
+/* =========================================================
+   8. RARITY HEADER
+   ========================================================= */
+
+.rarity-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-bottom: 9px;
+}
+
+.rarity-dot {
+  width: 8px;
+  height: 8px;
+
+  flex: 0 0 auto;
+
+  border-radius: 50%;
+
+  background:
+    var(--rarity-main);
+
+  box-shadow:
+    0 0 8px var(--rarity-glow),
+    0 0 15px var(--rarity-glow);
+}
+
+.rarity-name {
+  color:
+    var(--rarity-soft);
+
+  font-size: 11px;
+
+  font-weight: 900;
+
+  letter-spacing: 0.22em;
+
+  text-transform: uppercase;
+
+  text-shadow:
+    0 0 8px var(--rarity-glow);
+}
+
+
+/* =========================================================
+   9. CHEST WRAPPER
+   ========================================================= */
+
+.chest-wrapper {
+  position: relative;
+
+  height: 170px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================================================
+   10. CHEST BASE
+   ========================================================= */
+
+.chest {
+  position: relative;
+
+  width: 150px;
+  height: 112px;
+
+  transform-origin:
+    center bottom;
+
+  filter:
+    drop-shadow(
+      0
+      12px
+      10px
+      rgba(0, 0, 0, 0.5)
+    );
+}
+
+
+/* =========================================================
+   11. CHEST BODY
+   ========================================================= */
+
+.chest-body {
+  position: absolute;
+
+  left: 10px;
+  right: 10px;
+
+  bottom: 0;
+
+  height: 67px;
+
+  overflow: hidden;
+
+  border:
+    3px
+    solid
+    var(--rarity-main);
+
+  border-radius:
+    5px
+    5px
+    15px
+    15px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #5c3a20 0%,
+      #3a2416 45%,
+      #23150d 100%
+    );
+
+  box-shadow:
+    inset 0 8px 14px rgba(255, 255, 255, 0.05),
+    inset 0 -12px 15px rgba(0, 0, 0, 0.35),
+    0 0 11px var(--rarity-glow);
+}
+
+.chest-body::before,
+.chest-body::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  width: 13px;
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--rarity-soft),
+      var(--rarity-dark)
+    );
+
+  opacity: 0.85;
+}
+
+.chest-body::before {
+  left: 17px;
+}
+
+.chest-body::after {
+  right: 17px;
+}
+
+.chest-body-front {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255,255,255,0.05) 50%,
+      transparent 100%
+    );
+}
+
+
+/* =========================================================
+   12. CHEST LID
+   ========================================================= */
+
+.chest-lid {
+  position: absolute;
+
+  left: 4px;
+  right: 4px;
+
+  top: 0;
+
+  height: 55px;
+
+  z-index: 5;
+
+  transform-origin:
+    center bottom;
+
+  transition:
+    transform 0.4s ease;
+
+  border:
+    3px
+    solid
+    var(--rarity-main);
+
+  border-radius:
+    25px
+    25px
+    7px
+    7px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #654225,
+      #422817
+    );
+
+  box-shadow:
+    inset 0 8px 10px rgba(255, 255, 255, 0.05),
+    inset 0 -10px 12px rgba(0, 0, 0, 0.32),
+    0 0 12px var(--rarity-glow);
+}
+
+.chest-lid::before,
+.chest-lid::after {
+  content: "";
+
+  position: absolute;
+
+  top: 3px;
+  bottom: 3px;
+
+  width: 12px;
+
+  border-radius: 3px;
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--rarity-soft),
+      var(--rarity-dark)
+    );
+
+  opacity: 0.86;
+}
+
+.chest-lid::before {
+  left: 20px;
+}
+
+.chest-lid::after {
+  right: 20px;
+}
+
+.chest-lid-front {
+  position: absolute;
+
+  inset: 0;
+
+  border-radius:
+    inherit;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.07),
+      transparent 45%
+    );
+}
+
+.chest-lid-highlight {
+  position: absolute;
+
+  left: 20%;
+  right: 20%;
+
+  top: 8px;
+
+  height: 4px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.13);
+}
+
+
+/* =========================================================
+   13. CHEST LOCK
+   ========================================================= */
+
+.chest-lock {
+  position: absolute;
+
+  z-index: 10;
+
+  left: 50%;
+  top: 7px;
+
+  width: 34px;
+  height: 39px;
+
+  transform:
+    translateX(-50%);
+
+  border:
+    3px
+    solid
+    var(--rarity-main);
+
+  border-radius:
+    5px
+    5px
+    8px
+    8px;
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--rarity-soft),
+      var(--rarity-dark)
+    );
+
+  box-shadow:
+    0 0 10px var(--rarity-glow);
+}
+
+.chest-lock span {
+  position: absolute;
+
+  left: 50%;
+  top: 11px;
+
+  width: 7px;
+  height: 13px;
+
+  transform:
+    translateX(-50%);
+
+  border-radius: 4px;
+
+  background:
+    #151515;
+}
+
+.legendary-lock {
+  box-shadow:
+    0 0 12px var(--legendary-glow),
+    0 0 28px var(--legendary-glow);
+}
+
+
+/* =========================================================
+   14. LIGHT INSIDE CHEST
+   ========================================================= */
+
+.chest-light {
+  position: absolute;
+
+  left: 50%;
+  bottom: 43px;
+
+  width: 100px;
+  height: 25px;
+
+  z-index: 2;
+
+  transform:
+    translateX(-50%);
+
+  opacity: 0;
+
+  border-radius: 50%;
+
+  background:
+    var(--rarity-main);
+
+  filter:
+    blur(15px);
+
+  transition:
+    opacity 0.25s ease;
+}
+
+
+/* =========================================================
+   15. CHEST LABEL
+   ========================================================= */
+
+.chest-label {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 3px;
+
+  margin-top: 4px;
+
+  text-align: center;
+}
+
+.chest-label strong {
+  color:
+    var(--rarity-soft);
+
+  font-size: 15px;
+
+  font-weight: 800;
+
+  text-shadow:
+    0 0 8px var(--rarity-glow);
+}
+
+.chest-label span {
+  color:
+    var(--text-soft);
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   16. IDLE ANIMATION
+   ========================================================= */
+
+.chest-card {
+  animation:
+    chestIdle
+    4s
+    ease-in-out
+    infinite;
+}
+
+.chest-card:nth-child(2) {
+  animation-delay:
+    0.3s;
+}
+
+.chest-card:nth-child(3) {
+  animation-delay:
+    0.6s;
+}
+
+.chest-card:nth-child(4) {
+  animation-delay:
+    0.9s;
+}
+
+@keyframes chestIdle {
+
+  0%,
+  100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(-4px);
+  }
+
+}
+
+
+/* =========================================================
+   17. SELECTED CHEST
+   ========================================================= */
+
+.chest-card.is-selected {
+  z-index: 20;
+
+  animation:
+    selectedPulse
+    0.7s
+    ease-in-out
+    infinite;
+}
+
+.chest-card.is-selected
+.chest-glow {
+  opacity: 0.75;
+
+  filter:
+    blur(28px);
+}
+
+@keyframes selectedPulse {
+
+  0%,
+  100% {
+    transform:
+      translateY(-2px)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translateY(-7px)
+      scale(1.025);
+  }
+
+}
+
+
+/* =========================================================
+   18. CHEST OPENING
+   ========================================================= */
+
+.chest-card.is-opening
+.chest {
+  animation:
+    chestShake
+    0.65s
+    ease;
+}
+
+.chest-card.is-opening
+.chest-light {
+  opacity: 0.95;
+
+  animation:
+    insideLightPulse
+    0.45s
+    ease-in-out
+    infinite;
+}
+
+.chest-card.is-opening
+.chest-glow {
+  opacity: 0.9;
+}
+
+@keyframes chestShake {
+
+  0% {
+    transform:
+      translateX(0)
+      rotate(0);
+  }
+
+  15% {
+    transform:
+      translateX(-5px)
+      rotate(-2deg);
+  }
+
+  30% {
+    transform:
+      translateX(5px)
+      rotate(2deg);
+  }
+
+  45% {
+    transform:
+      translateX(-4px)
+      rotate(-1deg);
+  }
+
+  60% {
+    transform:
+      translateX(4px)
+      rotate(1deg);
+  }
+
+  75% {
+    transform:
+      translateX(-2px);
+  }
+
+  100% {
+    transform:
+      translateX(0)
+      rotate(0);
+  }
+
+}
+
+@keyframes insideLightPulse {
+
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+}
+
+
+/* =========================================================
+   19. OPEN STATE
+   ========================================================= */
+
+.chest-card.is-open
+.chest-lid {
+  transform:
+    translateY(-12px)
+    rotateX(65deg);
+}
+
+.chest-card.is-open
+.chest-light {
+  opacity: 1;
+
+  width: 130px;
+  height: 70px;
+
+  bottom: 38px;
+
+  filter:
+    blur(20px);
+}
+
+.chest-card.is-open
+.chest {
+  animation:
+    chestOpenedPulse
+    0.45s
+    ease;
+}
+
+@keyframes chestOpenedPulse {
+
+  0% {
+    transform:
+      scale(1);
+  }
+
+  50% {
+    transform:
+      scale(1.1);
+  }
+
+  100% {
+    transform:
+      scale(1);
+  }
+
+}
+
+
+/* =========================================================
+   20. LEGENDARY EXTRA EFFECT
+   ========================================================= */
+
+.chest-legendary::before {
+  content: "";
+
+  position: absolute;
+
+  inset: -5px;
+
+  z-index: -1;
+
+  border-radius: 21px;
+
+  opacity: 0.25;
+
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent,
+      var(--legendary-main),
+      transparent,
+      var(--legendary-main),
+      transparent
+    );
+
+  filter:
+    blur(4px);
+
+  animation:
+    legendaryRotate
+    6s
+    linear
+    infinite;
+}
+
+@keyframes legendaryRotate {
+
+  to {
+    transform:
+      rotate(360deg);
+  }
+
+}
+
+
+/* =========================================================
+   21. REWARD OVERLAY
+   ========================================================= */
+
+.reward-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 100;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.reward-overlay.is-visible {
+  opacity: 1;
+
+  visibility: visible;
+}
+
+
+/* =========================================================
+   22. REWARD BACKDROP
+   ========================================================= */
+
+.reward-backdrop {
+  position: absolute;
+
+  inset: 0;
+
+  opacity: 0;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(0, 0, 0, 0.22),
+      rgba(0, 0, 0, 0.04) 50%,
+      transparent 75%
+    );
+
+  transition:
+    opacity 0.3s ease;
+}
+
+.reward-overlay.is-visible
+.reward-backdrop {
+  opacity: 1;
+}
+
+
+/* =========================================================
+   23. REWARD CARD
+   ========================================================= */
+
+.reward-card {
+  --reward-color: var(--common-main);
+  --reward-soft: var(--common-soft);
+  --reward-glow: var(--common-glow);
+
+  position: relative;
+
+  z-index: 3;
+
+  width:
+    min(
+      780px,
+      88vw
+    );
+
+  min-height: 300px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    38px
+    48px;
+
+  overflow: hidden;
+
+  border:
+    3px
+    solid
+    var(--reward-color);
+
+  border-radius:
+    28px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(18, 22, 30, 0.97),
+      rgba(5, 7, 12, 0.98)
+    );
+
+  box-shadow:
+    0 0 20px var(--reward-glow),
+    0 0 65px var(--reward-glow),
+    0 20px 70px rgba(0, 0, 0, 0.55);
+
+  text-align: center;
+
+  transform:
+    scale(0.7);
+
+  opacity: 0;
+}
+
+.reward-overlay.is-visible
+.reward-card {
+  animation:
+    rewardCardEnter
+    0.55s
+    cubic-bezier(
+      0.17,
+      0.89,
+      0.32,
+      1.35
+    )
+    forwards;
+}
+
+@keyframes rewardCardEnter {
+
+  0% {
+    transform:
+      scale(0.65)
+      translateY(30px);
+
+    opacity: 0;
+  }
+
+  65% {
+    transform:
+      scale(1.05)
+      translateY(-5px);
+
+    opacity: 1;
+  }
+
+  100% {
+    transform:
+      scale(1)
+      translateY(0);
+
+    opacity: 1;
+  }
+
+}
+
+
+/* =========================================================
+   24. REWARD CARD GLOW
+   ========================================================= */
+
+.reward-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 320px;
+  height: 320px;
+
+  top: -210px;
+  left: 50%;
+
+  transform:
+    translateX(-50%);
+
+  border-radius: 50%;
+
+  opacity: 0.35;
+
+  background:
+    var(--reward-color);
+
+  filter:
+    blur(60px);
+}
+
+
+/* =========================================================
+   25. REWARD RARITY
+   ========================================================= */
+
+.reward-top {
+  position: relative;
+
+  z-index: 2;
+
+  margin-bottom: 13px;
+}
+
+.reward-rarity {
+  color:
+    var(--reward-soft);
+
+  font-size:
+    16px;
+
+  font-weight: 900;
+
+  letter-spacing:
+    0.28em;
+
+  text-transform:
+    uppercase;
+
+  text-shadow:
+    0 0 12px var(--reward-glow),
+    0 0 22px var(--reward-glow);
+}
+
+
+/* =========================================================
+   26. REWARD ICON
+   ========================================================= */
+
+.reward-icon {
+  position: relative;
+
+  z-index: 2;
+
+  margin-bottom: 11px;
+
+  color:
+    var(--reward-soft);
+
+  font-size: 52px;
+
+  line-height: 1;
+
+  text-shadow:
+    0 0 10px var(--reward-glow),
+    0 0 30px var(--reward-glow);
+
+  animation:
+    rewardIconFloat
+    2s
+    ease-in-out
+    infinite;
+}
+
+@keyframes rewardIconFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(0deg);
+  }
+
+  50% {
+    transform:
+      translateY(-7px)
+      rotate(5deg);
+  }
+
+}
+
+
+/* =========================================================
+   27. REWARD LABEL
+   ========================================================= */
+
+.reward-label {
+  position: relative;
+
+  z-index: 2;
+
+  margin-bottom: 10px;
+
+  color:
+    #9ba5b4;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing:
+    0.2em;
+
+  text-transform:
+    uppercase;
+}
+
+
+/* =========================================================
+   28. REWARD TASK
+   ========================================================= */
+
+.reward-task {
+  position: relative;
+
+  z-index: 2;
+
+  max-width: 650px;
+
+  color:
+    #ffffff;
+
+  font-size:
+    clamp(
+      30px,
+      5vw,
+      58px
+    );
+
+  font-weight: 900;
+
+  line-height: 1.12;
+
+  text-align: center;
+
+  text-wrap: balance;
+
+  text-shadow:
+    0 3px 9px rgba(0, 0, 0, 0.7),
+    0 0 15px var(--reward-glow);
+}
+
+
+/* =========================================================
+   29. REWARD DECORATION
+   ========================================================= */
+
+.reward-decoration {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  margin-top: 22px;
+}
+
+.reward-decoration span {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background:
+    var(--reward-color);
+
+  box-shadow:
+    0 0 9px var(--reward-glow);
+}
+
+.reward-decoration span:nth-child(2) {
+  width: 11px;
+  height: 11px;
+}
+
+
+/* =========================================================
+   30. REWARD RARITY CLASSES
+   ========================================================= */
+
+.reward-card.reward-common {
+  --reward-color: var(--common-main);
+  --reward-soft: var(--common-soft);
+  --reward-glow: var(--common-glow);
+}
+
+.reward-card.reward-rare {
+  --reward-color: var(--rare-main);
+  --reward-soft: var(--rare-soft);
+  --reward-glow: var(--rare-glow);
+}
+
+.reward-card.reward-epic {
+  --reward-color: var(--epic-main);
+  --reward-soft: var(--epic-soft);
+  --reward-glow: var(--epic-glow);
+}
+
+.reward-card.reward-legendary {
+  --reward-color: var(--legendary-main);
+  --reward-soft: var(--legendary-soft);
+  --reward-glow: var(--legendary-glow);
+}
+
+
+/* =========================================================
+   31. LEGENDARY REWARD SPECIAL
+   ========================================================= */
+
+.reward-card.reward-legendary {
+  animation:
+    legendaryRewardPulse
+    1.2s
+    ease-in-out
+    infinite alternate;
+}
+
+@keyframes legendaryRewardPulse {
+
+  from {
+    box-shadow:
+      0 0 20px var(--legendary-glow),
+      0 0 55px rgba(245, 185, 66, 0.6),
+      0 20px 70px rgba(0, 0, 0, 0.6);
+  }
+
+  to {
+    box-shadow:
+      0 0 30px var(--legendary-glow),
+      0 0 100px rgba(245, 185, 66, 0.9),
+      0 20px 70px rgba(0, 0, 0, 0.6);
+  }
+
+}
+
+
+/* =========================================================
+   32. PARTICLES
+   ========================================================= */
+
+.particles-container {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 90;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.reward-particle {
+  position: absolute;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background:
+    var(--particle-color, #ffffff);
+
+  box-shadow:
+    0 0 10px
+    var(--particle-color, #ffffff);
+
+  animation:
+    particleFly
+    1.4s
+    ease-out
+    forwards;
+}
+
+@keyframes particleFly {
+
+  0% {
+    opacity: 1;
+
+    transform:
+      translate(0, 0)
+      scale(1);
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate(
+        var(--x),
+        var(--y)
+      )
+      scale(0);
+  }
+
+}
+
+
+/* =========================================================
+   33. CONNECTION INDICATOR
+   ========================================================= */
+
+.connection-indicator {
+  position: fixed;
+
+  right: 14px;
+  bottom: 10px;
+
+  z-index: 150;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  opacity: 0.45;
+}
+
+.connection-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background:
+    #777;
+}
+
+.connection-status {
+  color:
+    #a2a8b1;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+}
+
+
+/* =========================================================
+   34. ONLINE
+   ========================================================= */
+
+.chest-widget.is-online
+.connection-dot {
+  background:
+    #39db73;
+
+  box-shadow:
+    0 0 7px
+    rgba(
+      57,
+      219,
+      115,
+      0.75
+    );
+}
+
+.chest-widget.is-online
+.connection-status {
+  color:
+    #54e68a;
+}
+
+
+/* =========================================================
+   35. RESPONSIVE TABLET
+   ========================================================= */
+
+@media (
+  max-width: 1050px
+) {
+
+  .chests-container {
+    gap: 10px;
+  }
+
+  .chest-card {
+    padding:
+      12px
+      9px
+      14px;
+  }
+
+  .chest-wrapper {
+    height: 145px;
+  }
+
+  .chest {
+    width: 125px;
+    height: 96px;
+  }
+
+  .chest-body {
+    height: 57px;
+  }
+
+  .chest-lid {
+    height: 47px;
+  }
+
+  .chest-lock {
+    width: 29px;
+    height: 34px;
+  }
+
+  .chest-label strong {
+    font-size: 13px;
+  }
+
+}
+
+
+/* =========================================================
+   36. RESPONSIVE SMALL
+   ========================================================= */
+
+@media (
+  max-width: 750px
+) {
+
+  .chest-widget {
+    padding:
+      12px
+      12px
+      20px;
+  }
+
+  .chests-container {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+
+    max-width: 560px;
+  }
+
+  .chest-wrapper {
+    height: 120px;
+  }
+
+  .chest {
+    width: 105px;
+    height: 82px;
+  }
+
+  .chest-body {
+    left: 7px;
+    right: 7px;
+
+    height: 49px;
+  }
+
+  .chest-lid {
+    height: 40px;
+  }
+
+  .chest-lock {
+    width: 25px;
+    height: 29px;
+  }
+
+  .chest-lock span {
+    top: 8px;
+
+    width: 5px;
+    height: 10px;
+  }
+
+}
+
+
+/* =========================================================
+   37. RESPONSIVE VERY SMALL
+   ========================================================= */
+
+@media (
+  max-width: 430px
+) {
+
+  .chests-container {
+    gap: 7px;
+  }
+
+  .chest-card {
+    padding:
+      8px
+      5px
+      10px;
+
+    border-radius:
+      12px;
+  }
+
+  .rarity-name {
+    font-size: 8px;
+  }
+
+  .chest-wrapper {
+    height: 95px;
+  }
+
+  .chest {
+    width: 82px;
+    height: 67px;
+  }
+
+  .chest-body {
+    height: 40px;
+  }
+
+  .chest-lid {
+    height: 34px;
+  }
+
+  .chest-body::before,
+  .chest-body::after,
+  .chest-lid::before,
+  .chest-lid::after {
+    width: 7px;
+  }
+
+  .chest-body::before {
+    left: 10px;
+  }
+
+  .chest-body::after {
+    right: 10px;
+  }
+
+  .chest-lid::before {
+    left: 12px;
+  }
+
+  .chest-lid::after {
+    right: 12px;
+  }
+
+  .chest-lock {
+    width: 21px;
+    height: 25px;
+  }
+
+  .chest-label strong {
+    font-size: 10px;
+  }
+
+  .chest-label span {
+    display: none;
+  }
+
+}
+
+
+/* =========================================================
+   38. REWARD RESPONSIVE
+   ========================================================= */
+
+@media (
+  max-width: 700px
+) {
+
+  .reward-card {
+    min-height: 240px;
+
+    padding:
+      28px
+      22px;
+
+    border-radius:
+      20px;
+  }
+
+  .reward-icon {
+    font-size: 38px;
+  }
+
+  .reward-rarity {
+    font-size: 12px;
+  }
+
+  .reward-task {
+    font-size:
+      clamp(
+        25px,
+        8vw,
+        42px
+      );
+  }
+
+}
+
+
+/* =========================================================
+   39. REDUCED MOTION
+   ========================================================= */
+
+@media (
+  prefers-reduced-motion: reduce
+) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration:
+      0.01ms !important;
+
+    animation-iteration-count:
+      1 !important;
+
+    transition-duration:
+      0.01ms !important;
+  }
+
+}

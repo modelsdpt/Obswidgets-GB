@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Penalty List | Group 2</title>
+
+  <link
+    rel="stylesheet"
+    href="./style.css"
+  />
+</head>
+
+<body>
+
+  <!-- =====================================================
+       PENALTY LIST WIDGET
+       PANEL 2 / GROUP 2
+  ====================================================== -->
+
+  <main
+    id="penalty-widget"
+    class="penalty-widget"
+  >
+
+    <!-- ===================================================
+         NOTEBOOK PAPER
+    ==================================================== -->
+
+    <section
+      id="penalty-paper"
+      class="penalty-paper"
+    >
+
+      <!-- =================================================
+           RED NOTEBOOK MARGIN
+      ================================================== -->
+
+      <div
+        class="paper-margin"
+        aria-hidden="true"
+      ></div>
+
+
+      <!-- =================================================
+           HEADER
+      ================================================== -->
+
+      <header class="penalty-header">
+
+        <div class="header-title-area">
+
+          <span class="header-marker"></span>
+
+          <div>
+
+            <span class="header-label">
+              GROUP 2
+            </span>
+
+            <h1>
+              Penalty List
+            </h1>
+
+          </div>
+
+        </div>
+
+
+        <!-- TOTAL PENDING -->
+
+        <div
+          id="penalty-summary"
+          class="penalty-summary"
+        >
+
+          <span class="summary-label">
+            Pending
+          </span>
+
+          <strong
+            id="penalty-total"
+            class="summary-value"
+          >
+            $0.00
+          </strong>
+
+        </div>
+
+      </header>
+
+
+      <!-- =================================================
+           NOTEBOOK LIST
+      ================================================== -->
+
+      <div
+        id="penalty-list"
+        class="penalty-list"
+        data-penalty-list
+      >
+
+        <!--
+          El JavaScript agregará cada spender aquí.
+
+          Ejemplo visual futuro:
+
+          ■  John                     $25.00
+          ■  Michael                  $40.00
+          ■  Robert                   $15.00
+
+          Cada spender ocupará una línea del cuaderno.
+        -->
+
+      </div>
+
+
+      <!-- =================================================
+           EMPTY STATE
+      ================================================== -->
+
+      <div
+        id="penalty-empty"
+        class="penalty-empty"
+      >
+
+        <span class="empty-marker"></span>
+
+        <span class="empty-text">
+          No pending penalties
+        </span>
+
+      </div>
+
+
+      <!-- =================================================
+           FOOTER
+      ================================================== -->
+
+      <footer class="paper-footer">
+
+        <span
+          id="connection-dot"
+          class="connection-dot"
+        ></span>
+
+        <span
+          id="connection-status"
+          class="connection-status"
+        >
+          OFFLINE
+        </span>
+
+      </footer>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script src="./script.js"></script>
+
+</body>
+</html>

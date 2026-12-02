@@ -858,7 +858,188 @@
 </section>
 
             </section>
+<!-- ================= REWARD CHESTS ================= -->
 
+<section class="card chest-control-card">
+
+  <div class="card-header">
+
+    <div>
+
+      <span class="card-label">
+        REWARDS
+      </span>
+
+      <h2>
+        Reward Chests
+      </h2>
+
+      <p>
+        Selecciona un cofre. La tarea será elegida aleatoriamente.
+      </p>
+
+    </div>
+
+    <div class="card-icon">
+      ◈
+    </div>
+
+  </div>
+
+
+  <div class="card-body">
+
+
+    <!-- =============================================
+         CHESTS
+    ============================================== -->
+
+    <div class="chest-control-grid">
+
+
+      <!-- COMMON -->
+
+      <button
+        type="button"
+        class="chest-control-button chest-common-button"
+        data-action="open-chest"
+        data-rarity="common"
+      >
+
+        <span class="chest-button-icon">
+          ◆
+        </span>
+
+        <span class="chest-button-info">
+
+          <strong>
+            Common
+          </strong>
+
+          <small>
+            Open Chest
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <!-- RARE -->
+
+      <button
+        type="button"
+        class="chest-control-button chest-rare-button"
+        data-action="open-chest"
+        data-rarity="rare"
+      >
+
+        <span class="chest-button-icon">
+          ✦
+        </span>
+
+        <span class="chest-button-info">
+
+          <strong>
+            Rare
+          </strong>
+
+          <small>
+            Open Chest
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <!-- EPIC -->
+
+      <button
+        type="button"
+        class="chest-control-button chest-epic-button"
+        data-action="open-chest"
+        data-rarity="epic"
+      >
+
+        <span class="chest-button-icon">
+          ★
+        </span>
+
+        <span class="chest-button-info">
+
+          <strong>
+            Epic
+          </strong>
+
+          <small>
+            Open Chest
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <!-- LEGENDARY -->
+
+      <button
+        type="button"
+        class="chest-control-button chest-legendary-button"
+        data-action="open-chest"
+        data-rarity="legendary"
+      >
+
+        <span class="chest-button-icon">
+          ✹
+        </span>
+
+        <span class="chest-button-info">
+
+          <strong>
+            Legendary
+          </strong>
+
+          <small>
+            Open Chest
+          </small>
+
+        </span>
+
+      </button>
+
+
+    </div>
+
+
+    <!-- =============================================
+         STATUS
+    ============================================== -->
+
+    <div
+      class="chest-panel-status"
+      data-role="chest-status"
+    >
+      Select a chest to open.
+    </div>
+
+
+    <!-- =============================================
+         RESET
+    ============================================== -->
+
+    <button
+      type="button"
+      class="btn btn-secondary full-width"
+      data-action="chest-reset"
+    >
+      Reset Chests
+    </button>
+
+
+  </div>
+
+</section>
 
             <!-- ================= RESYNC ================= -->
 
@@ -1524,7 +1705,189 @@
               </div>
 
             </section>
+<!-- ================= PENALTY LIST ================= -->
 
+<section class="card penalty-control-card">
+
+  <div class="card-header">
+
+    <div>
+
+      <span class="card-label">
+        PENALTIES
+      </span>
+
+      <h2>
+        Penalty List
+      </h2>
+
+      <p>
+        Agrega multas pendientes de los spenders y elimínalos cuando hayan pagado.
+      </p>
+
+    </div>
+
+    <div class="card-icon">
+      $
+    </div>
+
+  </div>
+
+
+  <div class="card-body">
+
+
+    <!-- =============================================
+         FORM
+    ============================================== -->
+
+    <div class="penalty-form-grid">
+
+
+      <!-- SPENDER -->
+
+      <div class="form-group">
+
+        <label>
+          Spender
+        </label>
+
+        <input
+          type="text"
+          data-role="penalty-name"
+          placeholder="Nombre del spender"
+          autocomplete="off"
+        >
+
+      </div>
+
+
+      <!-- AMOUNT -->
+
+      <div class="form-group">
+
+        <label>
+          Penalty $
+        </label>
+
+        <input
+          type="number"
+          min="0.01"
+          step="0.01"
+          data-role="penalty-amount"
+          placeholder="Ej: 25"
+        >
+
+        <span class="input-help">
+          Si el spender ya existe, el monto se sumará a su penalty actual.
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- =============================================
+         ADD BUTTON
+    ============================================== -->
+
+    <button
+      type="button"
+      class="btn btn-primary full-width"
+      data-action="penalty-add"
+    >
+      Add / Update Penalty
+    </button>
+
+
+    <!-- =============================================
+         SUMMARY
+    ============================================== -->
+
+    <div class="penalty-panel-summary">
+
+      <div class="penalty-summary-item">
+
+        <span class="penalty-summary-label">
+          Pending
+        </span>
+
+        <strong
+          class="penalty-summary-value"
+          data-role="penalty-count"
+        >
+          0 spenders
+        </strong>
+
+      </div>
+
+
+      <div class="penalty-summary-item">
+
+        <span class="penalty-summary-label">
+          Total
+        </span>
+
+        <strong
+          class="penalty-summary-value penalty-summary-money"
+          data-role="penalty-total"
+        >
+          $0.00
+        </strong>
+
+      </div>
+
+    </div>
+
+
+    <!-- =============================================
+         CURRENT PENALTIES
+    ============================================== -->
+
+    <div class="penalty-panel-section">
+
+      <div class="section-mini-header">
+
+        <span>
+          Pending Penalties
+        </span>
+
+        <span class="mini-badge">
+          Group 2
+        </span>
+
+      </div>
+
+
+      <div
+        class="penalty-panel-list"
+        data-role="penalty-list"
+      >
+
+        <div class="empty-state">
+          No hay penalties pendientes.
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =============================================
+         CLEAR ALL
+    ============================================== -->
+
+    <button
+      type="button"
+      class="btn btn-danger full-width penalty-clear-button"
+      data-action="penalty-clear"
+    >
+      Clear Penalty List
+    </button>
+
+  </div>
+
+</section>
 
             <!-- RESYNC -->
 

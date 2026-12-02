@@ -29,6 +29,7 @@ function createInitialState() {
     recentNames: [],
     raffleEntries: [],
     raffleWinner: "",
+    penaltyEntries: []
   };
 }
 
@@ -162,6 +163,11 @@ function initStreamPanel(panel) {
     groupId
   );
 
+  bindChestControls(
+  panel,
+  groupId
+);
+
   bindGoalControls(
     panel,
     groupId
@@ -171,6 +177,11 @@ function initStreamPanel(panel) {
     panel,
     groupId
   );
+
+  bindPenaltyControls(
+  panel,
+  groupId
+);
 
   bindRaffleControls(
     panel,
@@ -203,6 +214,11 @@ function initStreamPanel(panel) {
     panel,
     groupId
   );
+
+  renderPenaltyPanel(
+  panel,
+  groupId
+);
 
 }
 
@@ -1138,6 +1154,847 @@ function bindTimerControls(
 
 
 
+
+// ======================================================
+// PENALTY LIST - PANEL 2 / GROUP 2
+// ======================================================
+
+function bindPenaltyControls(
+  panel,
+  groupId
+) {
+
+  /*
+    Este control pertenece
+    solamente al Panel 2.
+  */
+
+  if (
+    groupId !== "group2"
+  ) {
+
+    return;
+
+  }
+
+
+  const addButton =
+    getAction(
+      panel,
+      "penalty-add"
+    );
+
+
+  const clearButton =
+    getAction(
+      panel,
+      "penalty-clear"
+    );
+
+
+  const nameInput =
+    getRole(
+      panel,
+      "penalty-name"
+    );
+
+
+  const amountInput =
+    getRole(
+      panel,
+      "penalty-amount"
+    );
+
+
+  // ====================================================
+  // AGREGAR / SUMAR
+  // ====================================================
+
+  addButton?.addEventListener(
+    "click",
+    () => {
+
+      addPenaltyFromPanel(
+        panel,
+        groupId
+      );
+
+    }
+  );
+
+
+  // ====================================================
+  // ENTER DESDE MONTO
+  // ====================================================
+
+  amountInput?.addEventListener(
+    "keydown",
+    (event) => {
+
+      if (
+        event.key === "Enter"
+      ) {
+
+        event.preventDefault();
+
+
+        addPenaltyFromPanel(
+          panel,
+          groupId
+        );
+
+      }
+
+    }
+  );
+
+
+  // ====================================================
+  // ENTER DESDE NOMBRE
+  // ====================================================
+
+  nameInput?.addEventListener(
+    "keydown",
+    (event) => {
+
+      if (
+        event.key === "Enter"
+      ) {
+
+        event.preventDefault();
+
+
+        amountInput?.focus();
+
+      }
+
+    }
+  );
+
+
+  // ====================================================
+  // CLEAR ALL
+  // ====================================================
+
+  clearButton?.addEventListener(
+    "click",
+    () => {
+
+      clearPenaltyPanel(
+        panel,
+        groupId
+      );
+
+    }
+  );
+
+}
+
+
+// ======================================================
+// NORMALIZAR NOMBRE
+// ======================================================
+
+function normalizePenaltyName(
+  name
+) {
+
+  return String(
+    name || ""
+  )
+    .trim()
+    .replace(
+      /\s+/g,
+      " "
+    );
+
+}
+
+
+// ======================================================
+// ADD / SUM PENALTY
+// ======================================================
+
+function addPenaltyFromPanel(
+  panel,
+  groupId
+) {
+
+  if (
+    groupId !== "group2"
+  ) {
+
+    return;
+
+  }
+
+
+  const nameInput =
+    getRole(
+      panel,
+      "penalty-name"
+    );
+
+
+  const amountInput =
+    getRole(
+      panel,
+      "penalty-amount"
+    );
+
+
+  if (
+    !nameInput ||
+    !amountInput
+  ) {
+
+    console.error(
+      "Penalty inputs no encontrados."
+    );
+
+    return;
+
+  }
+
+
+  const name =
+    normalizePenaltyName(
+      nameInput.value
+    );
+
+
+  const amount =
+    Number(
+      amountInput.value
+    );
+
+
+  if (
+    !name ||
+    !Number.isFinite(amount) ||
+    amount <= 0
+  ) {
+
+    alert(
+      "Escribe el nombre del spender y un monto mayor a $0."
+    );
+
+    return;
+
+  }
+
+
+  const state =
+    getPanelState(
+      groupId
+    );
+
+
+  /*
+    Buscamos si ya existe.
+  */
+
+  const existing =
+    state.penaltyEntries.find(
+      (entry) => {
+
+        return (
+          entry.name
+            .toLowerCase() ===
+          name.toLowerCase()
+        );
+
+      }
+    );
+
+
+  // ====================================================
+  // YA EXISTE → SUMAR
+  // ====================================================
+
+  if (existing) {
+
+    existing.amount +=
+      amount;
+
+  }
+
+
+  // ====================================================
+  // NUEVO
+  // ====================================================
+
+  else {
+
+    state.penaltyEntries.push({
+
+      name,
+
+      amount
+
+    });
+
+  }
+
+
+  /*
+    Enviamos el evento al widget.
+  */
+
+  sendToServer(
+    groupId,
+    "penaltyAdd",
+    {
+
+      name,
+
+      amount
+
+    }
+  );
+
+
+  /*
+    Actualizamos el panel.
+  */
+
+  renderPenaltyPanel(
+    panel,
+    groupId
+  );
+
+
+  /*
+    Limpiamos monto.
+
+    Dejamos el nombre para poder
+    agregar otra multa rápidamente
+    al mismo spender.
+  */
+
+  amountInput.value =
+    "";
+
+
+  amountInput.focus();
+
+}
+
+
+// ======================================================
+// REMOVE / PAID
+// ======================================================
+
+function removePenaltyFromPanel(
+  panel,
+  groupId,
+  name
+) {
+
+  if (
+    groupId !== "group2"
+  ) {
+
+    return;
+
+  }
+
+
+  const cleanName =
+    normalizePenaltyName(
+      name
+    );
+
+
+  if (!cleanName) {
+
+    return;
+
+  }
+
+
+  const state =
+    getPanelState(
+      groupId
+    );
+
+
+  /*
+    Quitamos del estado del panel.
+  */
+
+  state.penaltyEntries =
+    state.penaltyEntries.filter(
+      (entry) => {
+
+        return (
+          entry.name
+            .toLowerCase() !==
+          cleanName.toLowerCase()
+        );
+
+      }
+    );
+
+
+  /*
+    Avisamos al widget.
+  */
+
+  sendToServer(
+    groupId,
+    "penaltyRemove",
+    {
+
+      name:
+        cleanName
+
+    }
+  );
+
+
+  /*
+    Redibujamos.
+  */
+
+  renderPenaltyPanel(
+    panel,
+    groupId
+  );
+
+}
+
+
+// ======================================================
+// CLEAR PENALTY LIST
+// ======================================================
+
+function clearPenaltyPanel(
+  panel,
+  groupId
+) {
+
+  if (
+    groupId !== "group2"
+  ) {
+
+    return;
+
+  }
+
+
+  const state =
+    getPanelState(
+      groupId
+    );
+
+
+  if (
+    !state.penaltyEntries.length
+  ) {
+
+    return;
+
+  }
+
+
+  const confirmed =
+    window.confirm(
+      "¿Seguro que quieres borrar toda la Penalty List?"
+    );
+
+
+  if (!confirmed) {
+
+    return;
+
+  }
+
+
+  state.penaltyEntries =
+    [];
+
+
+  sendToServer(
+    groupId,
+    "penaltyClear"
+  );
+
+
+  renderPenaltyPanel(
+    panel,
+    groupId
+  );
+
+}
+
+
+// ======================================================
+// TOTAL PENALTIES
+// ======================================================
+
+function calculatePenaltyTotal(
+  entries
+) {
+
+  return entries.reduce(
+    (
+      total,
+      entry
+    ) => {
+
+      return (
+        total +
+        Number(
+          entry.amount || 0
+        )
+      );
+
+    },
+    0
+  );
+
+}
+
+
+// ======================================================
+// MONEY FORMAT
+// ======================================================
+
+function formatPenaltyMoney(
+  amount
+) {
+
+  const value =
+    Number(
+      amount
+    ) || 0;
+
+
+  return new Intl.NumberFormat(
+    "en-US",
+    {
+
+      style:
+        "currency",
+
+      currency:
+        "USD",
+
+      minimumFractionDigits:
+        2,
+
+      maximumFractionDigits:
+        2
+
+    }
+  ).format(
+    value
+  );
+
+}
+
+
+// ======================================================
+// RENDER PANEL PENALTIES
+// ======================================================
+
+function renderPenaltyPanel(
+  panel,
+  groupId
+) {
+
+  /*
+    Solo existe en Group 2.
+  */
+
+  if (
+    groupId !== "group2"
+  ) {
+
+    return;
+
+  }
+
+
+  const list =
+    getRole(
+      panel,
+      "penalty-list"
+    );
+
+
+  const totalElement =
+    getRole(
+      panel,
+      "penalty-total"
+    );
+
+
+  const countElement =
+    getRole(
+      panel,
+      "penalty-count"
+    );
+
+
+  if (!list) {
+
+    return;
+
+  }
+
+
+  const state =
+    getPanelState(
+      groupId
+    );
+
+
+  const entries =
+    state.penaltyEntries;
+
+
+  list.innerHTML =
+    "";
+
+
+  // ====================================================
+  // TOTAL
+  // ====================================================
+
+  const total =
+    calculatePenaltyTotal(
+      entries
+    );
+
+
+  if (
+    totalElement
+  ) {
+
+    totalElement.textContent =
+      formatPenaltyMoney(
+        total
+      );
+
+  }
+
+
+  if (
+    countElement
+  ) {
+
+    countElement.textContent =
+      `${entries.length} ${
+        entries.length === 1
+          ? "spender"
+          : "spenders"
+      }`;
+
+  }
+
+
+  // ====================================================
+  // EMPTY
+  // ====================================================
+
+  if (
+    !entries.length
+  ) {
+
+    const empty =
+      document.createElement(
+        "div"
+      );
+
+
+    empty.className =
+      "empty-state";
+
+
+    empty.textContent =
+      "No hay penalties pendientes.";
+
+
+    list.appendChild(
+      empty
+    );
+
+
+    return;
+
+  }
+
+
+  // ====================================================
+  // LIST
+  // ====================================================
+
+  entries.forEach(
+    (
+      entry,
+      index
+    ) => {
+
+      const row =
+        document.createElement(
+          "div"
+        );
+
+
+      row.className =
+        "penalty-panel-row";
+
+
+      // =================================================
+      // INFO
+      // =================================================
+
+      const info =
+        document.createElement(
+          "div"
+        );
+
+
+      info.className =
+        "penalty-panel-info";
+
+
+      const number =
+        document.createElement(
+          "span"
+        );
+
+
+      number.className =
+        "penalty-panel-number";
+
+
+      number.textContent =
+        String(
+          index + 1
+        ).padStart(
+          2,
+          "0"
+        );
+
+
+      const person =
+        document.createElement(
+          "div"
+        );
+
+
+      const name =
+        document.createElement(
+          "div"
+        );
+
+
+      name.className =
+        "penalty-panel-name";
+
+
+      name.textContent =
+        entry.name;
+
+
+      const amount =
+        document.createElement(
+          "div"
+        );
+
+
+      amount.className =
+        "penalty-panel-amount";
+
+
+      amount.textContent =
+        formatPenaltyMoney(
+          entry.amount
+        );
+
+
+      person.appendChild(
+        name
+      );
+
+
+      person.appendChild(
+        amount
+      );
+
+
+      info.appendChild(
+        number
+      );
+
+
+      info.appendChild(
+        person
+      );
+
+
+      // =================================================
+      // PAID BUTTON
+      // =================================================
+
+      const paidButton =
+        document.createElement(
+          "button"
+        );
+
+
+      paidButton.type =
+        "button";
+
+
+      paidButton.className =
+        "btn btn-primary penalty-paid-button";
+
+
+      paidButton.textContent =
+        "Paid";
+
+
+      paidButton.addEventListener(
+        "click",
+        () => {
+
+          removePenaltyFromPanel(
+            panel,
+            groupId,
+            entry.name
+          );
+
+        }
+      );
+
+
+      // =================================================
+      // APPEND
+      // =================================================
+
+      row.appendChild(
+        info
+      );
+
+
+      row.appendChild(
+        paidButton
+      );
+
+
+      list.appendChild(
+        row
+      );
+
+    }
+  );
+
+}
+
 // ======================================================
 // RE-SYNC
 // ======================================================
@@ -1300,6 +2157,329 @@ async function resyncWidgets(
   }
 
 }
+
+
+
+// ======================================================
+// REWARD CHESTS
+// PANEL 1 / GROUP 1
+// ======================================================
+
+function bindChestControls(
+  panel,
+  groupId
+) {
+
+  /*
+    Los Reward Chests pertenecen
+    exclusivamente al Panel 1.
+  */
+
+  if (
+    groupId !== "group1"
+  ) {
+
+    return;
+
+  }
+
+
+  const chestButtons =
+    panel.querySelectorAll(
+      '[data-action="open-chest"]'
+    );
+
+
+  // ====================================================
+  // OPEN CHEST
+  // ====================================================
+
+  chestButtons.forEach(
+    (button) => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          const rarity =
+            String(
+              button.dataset.rarity ||
+              ""
+            )
+              .trim()
+              .toLowerCase();
+
+
+          const validRarities = [
+
+            "common",
+            "rare",
+            "epic",
+            "legendary"
+
+          ];
+
+
+          if (
+            !validRarities.includes(
+              rarity
+            )
+          ) {
+
+            console.error(
+              "Invalid chest rarity:",
+              rarity
+            );
+
+            return;
+
+          }
+
+
+          openChestFromPanel(
+            panel,
+            groupId,
+            rarity
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+  // ====================================================
+  // RESET
+  // ====================================================
+
+  const resetButton =
+    getAction(
+      panel,
+      "chest-reset"
+    );
+
+
+  resetButton?.addEventListener(
+    "click",
+    () => {
+
+      resetChestsFromPanel(
+        panel,
+        groupId
+      );
+
+    }
+  );
+
+}
+
+
+// ======================================================
+// OPEN CHEST
+// ======================================================
+
+function openChestFromPanel(
+  panel,
+  groupId,
+  rarity
+) {
+
+  if (
+    groupId !== "group1"
+  ) {
+
+    return;
+
+  }
+
+
+  const validRarities = [
+
+    "common",
+    "rare",
+    "epic",
+    "legendary"
+
+  ];
+
+
+  if (
+    !validRarities.includes(
+      rarity
+    )
+  ) {
+
+    return;
+
+  }
+
+
+  /*
+    El panel solamente selecciona
+    qué cofre abrir.
+
+    La tarea aleatoria se decide
+    dentro del widget.
+  */
+
+  sendToServer(
+    groupId,
+    "chestOpen",
+    {
+
+      rarity
+
+    }
+  );
+
+
+  updateChestPanelStatus(
+    panel,
+    rarity
+  );
+
+
+  console.log(
+    `[CHESTS PANEL] ${groupId} → ${rarity}`
+  );
+
+}
+
+
+// ======================================================
+// RESET CHESTS
+// ======================================================
+
+function resetChestsFromPanel(
+  panel,
+  groupId
+) {
+
+  if (
+    groupId !== "group1"
+  ) {
+
+    return;
+
+  }
+
+
+  sendToServer(
+    groupId,
+    "chestReset"
+  );
+
+
+  const status =
+    getRole(
+      panel,
+      "chest-status"
+    );
+
+
+  if (
+    status
+  ) {
+
+    status.textContent =
+      "Chests reset.";
+
+    status.classList.add(
+      "show"
+    );
+
+
+    setTimeout(
+      () => {
+
+        status.classList.remove(
+          "show"
+        );
+
+      },
+      2500
+    );
+
+  }
+
+}
+
+
+// ======================================================
+// CHEST STATUS
+// ======================================================
+
+function updateChestPanelStatus(
+  panel,
+  rarity
+) {
+
+  const status =
+    getRole(
+      panel,
+      "chest-status"
+    );
+
+
+  if (
+    !status
+  ) {
+
+    return;
+
+  }
+
+
+  const labels = {
+
+    common:
+      "COMMON",
+
+    rare:
+      "RARE",
+
+    epic:
+      "EPIC",
+
+    legendary:
+      "LEGENDARY"
+
+  };
+
+
+  status.textContent =
+    `${labels[rarity]} chest opened.`;
+
+
+  status.classList.remove(
+    "common",
+    "rare",
+    "epic",
+    "legendary"
+  );
+
+
+  status.classList.add(
+    rarity,
+    "show"
+  );
+
+
+  setTimeout(
+    () => {
+
+      status.classList.remove(
+        "show"
+      );
+
+    },
+    3000
+  );
+
+}
+
+
 
 // ======================================================
 // BOMB TIMER - GROUP 1

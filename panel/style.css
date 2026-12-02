@@ -1559,3 +1559,329 @@ input[type="range"]::-moz-range-thumb {
   }
 
 }
+
+/* =========================================================
+   REWARD CHESTS - PANEL 1
+   ========================================================= */
+
+.chest-control-card {
+  position: relative;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   GRID
+   ========================================================= */
+
+.chest-control-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap: 10px;
+
+  margin-bottom: 14px;
+}
+
+
+/* =========================================================
+   BUTTON BASE
+   ========================================================= */
+
+.chest-control-button {
+  --chest-color: #aeb4bd;
+  --chest-glow: rgba(174, 180, 189, 0.25);
+
+  min-width: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  padding:
+    13px
+    12px;
+
+  border:
+    1px
+    solid
+    var(--chest-color);
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  color: #ffffff;
+
+  text-align: left;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.04),
+      rgba(0,0,0,0.16)
+    );
+
+  box-shadow:
+    inset 0 0 12px rgba(255,255,255,0.02),
+    0 0 8px var(--chest-glow);
+
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+
+/* =========================================================
+   HOVER
+   ========================================================= */
+
+.chest-control-button:hover {
+  transform:
+    translateY(-2px);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.075),
+      rgba(0,0,0,0.13)
+    );
+
+  box-shadow:
+    0 0 13px var(--chest-glow),
+    0 7px 18px rgba(0,0,0,0.18);
+}
+
+
+.chest-control-button:active {
+  transform:
+    scale(0.97);
+}
+
+
+/* =========================================================
+   ICON
+   ========================================================= */
+
+.chest-button-icon {
+  width: 35px;
+  height: 35px;
+
+  flex: 0 0 auto;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  color:
+    var(--chest-color);
+
+  background:
+    var(--chest-glow);
+
+  font-size: 19px;
+
+  font-weight: 900;
+
+  text-shadow:
+    0 0 8px var(--chest-color);
+}
+
+
+/* =========================================================
+   TEXT
+   ========================================================= */
+
+.chest-button-info {
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+
+.chest-button-info strong {
+  color:
+    var(--chest-color);
+
+  font-size: 13px;
+
+  font-weight: 800;
+}
+
+
+.chest-button-info small {
+  color:
+    #858e9b;
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.06em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   COMMON
+   ========================================================= */
+
+.chest-common-button {
+  --chest-color: #bfc4cc;
+  --chest-glow: rgba(191, 196, 204, 0.18);
+}
+
+
+/* =========================================================
+   RARE
+   ========================================================= */
+
+.chest-rare-button {
+  --chest-color: #4f9dff;
+  --chest-glow: rgba(59, 130, 246, 0.22);
+}
+
+
+/* =========================================================
+   EPIC
+   ========================================================= */
+
+.chest-epic-button {
+  --chest-color: #bd6cff;
+  --chest-glow: rgba(168, 85, 247, 0.22);
+}
+
+
+/* =========================================================
+   LEGENDARY
+   ========================================================= */
+
+.chest-legendary-button {
+  --chest-color: #f6c34f;
+  --chest-glow: rgba(245, 185, 66, 0.24);
+}
+
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.chest-panel-status {
+  margin-bottom: 12px;
+
+  padding:
+    9px
+    11px;
+
+  border:
+    1px
+    solid
+    rgba(255,255,255,0.06);
+
+  border-radius: 9px;
+
+  color:
+    #7f8997;
+
+  background:
+    rgba(0,0,0,0.12);
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  text-align: center;
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.chest-panel-status.show {
+  color:
+    #ffffff;
+}
+
+
+.chest-panel-status.common {
+  border-color:
+    rgba(191,196,204,0.45);
+
+  color:
+    #d9dde3;
+}
+
+
+.chest-panel-status.rare {
+  border-color:
+    rgba(59,130,246,0.55);
+
+  color:
+    #68a8ff;
+
+  box-shadow:
+    0 0 8px
+    rgba(59,130,246,0.12);
+}
+
+
+.chest-panel-status.epic {
+  border-color:
+    rgba(168,85,247,0.55);
+
+  color:
+    #c47cff;
+
+  box-shadow:
+    0 0 8px
+    rgba(168,85,247,0.12);
+}
+
+
+.chest-panel-status.legendary {
+  border-color:
+    rgba(245,185,66,0.55);
+
+  color:
+    #ffd266;
+
+  box-shadow:
+    0 0 8px
+    rgba(245,185,66,0.14);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (
+  max-width: 600px
+) {
+
+  .chest-control-grid {
+    grid-template-columns:
+      1fr;
+  }
+
+}

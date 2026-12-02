@@ -345,6 +345,15 @@ app.use(
 );
 
 
+app.use(
+  "/chest",
+  express.static(path.join(__dirname, "chest"))
+);
+
+app.use(
+  "/penalties",
+  express.static(path.join(__dirname, "penalties"))
+);
 
 app.use(
   "/break",
@@ -432,6 +441,16 @@ console.log("Rutas estáticas:");
 console.log(
   " -> /break =>",
   path.join(__dirname, "break")
+);
+
+console.log(
+  " -> /chest =>",
+  path.join(__dirname, "chest")
+);
+
+console.log(
+  " -> /penalties =>",
+  path.join(__dirname, "penalties")
 );
 
 console.log(
