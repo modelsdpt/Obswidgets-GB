@@ -22,7 +22,7 @@ const MODEL_ID =
 
 const GROUP_ID =
   URL_PARAMS.get("groupId") ||
-  "group1";
+  "group2";
 
 
 /* =========================================================

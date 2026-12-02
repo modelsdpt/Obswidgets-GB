@@ -30,7 +30,7 @@ const MODEL_ID =
 
 const GROUP_ID =
   URL_PARAMS.get("groupId") ||
-  "group2";
+  "group1";
 
 
 /* =========================================================
@@ -670,148 +670,152 @@ function openChest(
   resetChestVisuals();
 
 
-  /*
-    FASE 1
-    Seleccionado
-  */
+ /* =====================================================
+   FASE 1
+   SELECCIONADO
+====================================================== */
 
-  chest.classList.add(
-    "is-selected"
-  );
-
-
-  createParticles(
-    rarity,
-    8
-  );
+chest.classList.add(
+  "is-selected"
+);
 
 
-  /* =====================================================
-     FASE 2
-     Comienza a temblar
-  ====================================================== */
-
-  addAnimationTimer(
-    () => {
-
-      chest.classList.add(
-        "is-opening"
-      );
+createParticles(
+  rarity,
+  8
+);
 
 
-      playSound(
-        chestOpenSound
-      );
+/* =====================================================
+   FASE 2
+   SHAKE
+====================================================== */
 
-    },
-    600
-  );
+addAnimationTimer(
+  () => {
 
-
-  /* =====================================================
-     FASE 3
-     Se abre
-  ====================================================== */
-
-  addAnimationTimer(
-    () => {
-
-      chest.classList.remove(
-        "is-opening"
-      );
+    chest.classList.add(
+      "is-opening"
+    );
 
 
-      chest.classList.add(
-        "is-open"
-      );
+    playSound(
+      chestOpenSound
+    );
+
+  },
+  400
+);
 
 
-      createParticles(
-        rarity,
-        rarity ===
-          "legendary"
-            ? 45
-            : 25
-      );
+/* =====================================================
+   FASE 3
+   OPEN
+====================================================== */
 
-    },
-    1400
-  );
+addAnimationTimer(
+  () => {
 
-
-  /* =====================================================
-     FASE 4
-     MOSTRAR TAREA
-  ====================================================== */
-
-  addAnimationTimer(
-    () => {
-
-      showReward(
-        rarity,
-        task
-      );
+    chest.classList.remove(
+      "is-opening"
+    );
 
 
-      playSound(
-        rewardSound
-      );
+    chest.classList.add(
+      "is-open"
+    );
 
 
-      createParticles(
-        rarity,
-        rarity ===
-          "legendary"
-            ? 70
-            : 40
-      );
+    createParticles(
+      rarity,
 
-    },
-    2000
-  );
+      rarity ===
+        "legendary"
+          ? 45
+          : 25
+    );
 
-
-  /* =====================================================
-     FASE 5
-     OCULTAR TAREA
-
-     La tarea permanece visible
-     aproximadamente 7 segundos.
-  ====================================================== */
-
-  addAnimationTimer(
-    () => {
-
-      hideReward();
-
-    },
-    9000
-  );
+  },
+  1000
+);
 
 
-  /* =====================================================
-     FASE 6
-     RESET
-  ====================================================== */
+/* =====================================================
+   FASE 4
+   RANDOM TASK
+====================================================== */
 
-  addAnimationTimer(
-    () => {
+addAnimationTimer(
+  () => {
 
-      resetChestVisuals();
+    console.log(
+      "[CHESTS] RANDOM TASK SELECTED:",
+      task
+    );
 
 
-      chestBusy =
-        false;
+    showReward(
+      rarity,
+      task
+    );
 
 
-      console.log(
-        "[CHESTS] Animation finished"
-      );
+    playSound(
+      rewardSound
+    );
 
-    },
-    9800
-  );
 
+    createParticles(
+      rarity,
+
+      rarity ===
+        "legendary"
+          ? 70
+          : 40
+    );
+
+  },
+  1300
+);
+
+
+/* =====================================================
+   FASE 5
+   HIDE TASK
+====================================================== */
+
+addAnimationTimer(
+  () => {
+
+    hideReward();
+
+  },
+  8500
+);
+
+
+/* =====================================================
+   FASE 6
+   RESET
+====================================================== */
+
+addAnimationTimer(
+  () => {
+
+    resetChestVisuals();
+
+
+    chestBusy =
+      false;
+
+
+    console.log(
+      "[CHESTS] Animation finished"
+    );
+
+  },
+  9200
+);
 }
 
 
@@ -826,8 +830,13 @@ function showReward(
 
   if (
     !rewardOverlay ||
-    !rewardCard
+    !rewardCard ||
+    !rewardTask
   ) {
+
+    console.error(
+      "[CHESTS] Reward elements not found."
+    );
 
     return;
 
@@ -840,24 +849,49 @@ function showReward(
     ];
 
 
-  /*
-    Limpiamos rarezas anteriores.
-  */
+  if (!config) {
+
+    console.error(
+      "[CHESTS] Reward config not found:",
+      rarity
+    );
+
+    return;
+
+  }
+
+
+  console.log(
+    "[CHESTS] SHOWING TASK:",
+    rarity,
+    task
+  );
+
+
+  /* =====================================================
+     CLEAN PREVIOUS RARITY
+  ====================================================== */
 
   rewardCard.classList.remove(
-
     "reward-common",
     "reward-rare",
     "reward-epic",
     "reward-legendary"
-
   );
 
+
+  /* =====================================================
+     APPLY CURRENT RARITY
+  ====================================================== */
 
   rewardCard.classList.add(
     `reward-${rarity}`
   );
 
+
+  /* =====================================================
+     RARITY TEXT
+  ====================================================== */
 
   if (
     rewardRarity
@@ -869,6 +903,10 @@ function showReward(
   }
 
 
+  /* =====================================================
+     ICON
+  ====================================================== */
+
   if (
     rewardIcon
   ) {
@@ -879,14 +917,24 @@ function showReward(
   }
 
 
-  if (
-    rewardTask
-  ) {
+  /* =====================================================
+     RANDOM TASK
+  ====================================================== */
 
-    rewardTask.textContent =
-      task;
+  rewardTask.textContent =
+    task;
 
-  }
+
+  /* =====================================================
+     FORCE VISIBILITY
+  ====================================================== */
+
+  rewardOverlay.classList.remove(
+    "is-visible"
+  );
+
+
+  void rewardOverlay.offsetWidth;
 
 
   rewardOverlay.classList.add(
@@ -899,8 +947,12 @@ function showReward(
     "false"
   );
 
-}
 
+  console.log(
+    `[CHESTS] ${config.label} → ${task}`
+  );
+
+}
 
 /* =========================================================
    14. HIDE REWARD

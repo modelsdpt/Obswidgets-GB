@@ -933,38 +933,604 @@ body {
 
 
 /* =========================================================
-   21. REWARD OVERLAY
+   21. REWARD / TASK DISPLAY
+   APARECE ENCIMA DE LOS COFRES
    ========================================================= */
 
 .reward-overlay {
-  position: fixed;
+  position: absolute;
 
-  inset: 0;
+  left: 50%;
+  bottom: 310px;
 
   z-index: 100;
+
+  width:
+    min(
+      940px,
+      92vw
+    );
 
   display: flex;
 
   align-items: center;
   justify-content: center;
 
-  padding: 30px;
+  padding: 0;
+
+  pointer-events: none;
 
   opacity: 0;
 
   visibility: hidden;
 
-  pointer-events: none;
+  transform:
+    translateX(-50%)
+    translateY(25px);
 
   transition:
-    opacity 0.25s ease,
-    visibility 0.25s ease;
+    opacity 0.3s ease,
+    transform 0.35s ease,
+    visibility 0.3s ease;
 }
+
+
+/* =========================================================
+   VISIBLE
+   ========================================================= */
 
 .reward-overlay.is-visible {
   opacity: 1;
 
   visibility: visible;
+
+  transform:
+    translateX(-50%)
+    translateY(0);
+}
+
+
+/* =========================================================
+   NO NECESITAMOS FONDO OSCURO COMPLETO
+   ========================================================= */
+
+.reward-backdrop {
+  display: none;
+}
+
+
+/* =========================================================
+   22. REWARD CARD
+   ========================================================= */
+
+.reward-card {
+  --reward-color:
+    var(--common-main);
+
+  --reward-soft:
+    var(--common-soft);
+
+  --reward-glow:
+    var(--common-glow);
+
+
+  position: relative;
+
+  width: 100%;
+
+  min-height: 155px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    20px
+    45px
+    24px;
+
+  overflow: hidden;
+
+
+  border:
+    2px
+    solid
+    var(--reward-color);
+
+  border-radius:
+    20px;
+
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(20, 23, 30, 0.96),
+      rgba(6, 8, 13, 0.98)
+    );
+
+
+  box-shadow:
+    0 0 12px
+      var(--reward-glow),
+
+    0 0 32px
+      var(--reward-glow),
+
+    inset 0 0 25px
+      rgba(255,255,255,0.02);
+
+
+  text-align: center;
+
+  opacity: 1;
+
+  transform:
+    scale(1);
+}
+
+
+/* =========================================================
+   LIGHT INSIDE CARD
+   ========================================================= */
+
+.reward-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  top: -115px;
+
+  width: 420px;
+  height: 220px;
+
+  transform:
+    translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    var(--reward-color);
+
+  opacity: 0.17;
+
+  filter:
+    blur(65px);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   23. ENTRANCE ANIMATION
+   ========================================================= */
+
+.reward-overlay.is-visible
+.reward-card {
+  animation:
+    taskReveal
+    0.55s
+    cubic-bezier(
+      0.17,
+      0.89,
+      0.32,
+      1.35
+    );
+}
+
+
+@keyframes taskReveal {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      scale(0.75);
+  }
+
+  65% {
+    opacity: 1;
+
+    transform:
+      scale(1.05);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform:
+      scale(1);
+  }
+
+}
+
+
+/* =========================================================
+   24. RARITY
+   ========================================================= */
+
+.reward-top {
+  position: relative;
+
+  z-index: 2;
+
+  margin-bottom: 5px;
+}
+
+
+.reward-rarity {
+  color:
+    var(--reward-soft);
+
+  font-size: 13px;
+
+  font-weight: 900;
+
+  letter-spacing:
+    0.28em;
+
+  text-transform: uppercase;
+
+  text-shadow:
+    0 0 9px
+      var(--reward-glow),
+
+    0 0 18px
+      var(--reward-glow);
+}
+
+
+/* =========================================================
+   25. ICON
+   ========================================================= */
+
+.reward-icon {
+  position: absolute;
+
+  left: 22px;
+  top: 50%;
+
+  z-index: 2;
+
+  transform:
+    translateY(-50%);
+
+  color:
+    var(--reward-soft);
+
+  font-size: 46px;
+
+  text-shadow:
+    0 0 12px
+      var(--reward-glow),
+
+    0 0 28px
+      var(--reward-glow);
+
+  opacity: 0.85;
+}
+
+
+/* =========================================================
+   26. YOUR TASK
+   ========================================================= */
+
+.reward-label {
+  position: relative;
+
+  z-index: 2;
+
+  margin-bottom: 5px;
+
+  color:
+    #8f98a7;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing:
+    0.22em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   27. RANDOM TASK
+   ========================================================= */
+
+.reward-task {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+
+  max-width: 760px;
+
+  color:
+    #ffffff;
+
+  font-size:
+    clamp(
+      25px,
+      3vw,
+      44px
+    );
+
+  font-weight: 900;
+
+  line-height: 1.08;
+
+  text-align: center;
+
+  text-transform: uppercase;
+
+  text-wrap: balance;
+
+
+  text-shadow:
+    0 2px 8px
+      rgba(0,0,0,0.8),
+
+    0 0 13px
+      var(--reward-glow);
+}
+
+
+/* =========================================================
+   28. BOTTOM DECORATION
+   ========================================================= */
+
+.reward-decoration {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  margin-top: 10px;
+}
+
+
+.reward-decoration span {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background:
+    var(--reward-color);
+
+  box-shadow:
+    0 0 7px
+      var(--reward-glow);
+}
+
+
+.reward-decoration span:nth-child(2) {
+  width: 8px;
+  height: 8px;
+}
+
+
+/* =========================================================
+   29. COMMON
+   ========================================================= */
+
+.reward-card.reward-common {
+
+  --reward-color:
+    var(--common-main);
+
+  --reward-soft:
+    var(--common-soft);
+
+  --reward-glow:
+    var(--common-glow);
+
+}
+
+
+/* =========================================================
+   30. RARE
+   ========================================================= */
+
+.reward-card.reward-rare {
+
+  --reward-color:
+    var(--rare-main);
+
+  --reward-soft:
+    var(--rare-soft);
+
+  --reward-glow:
+    var(--rare-glow);
+
+}
+
+
+/* =========================================================
+   31. EPIC
+   ========================================================= */
+
+.reward-card.reward-epic {
+
+  --reward-color:
+    var(--epic-main);
+
+  --reward-soft:
+    var(--epic-soft);
+
+  --reward-glow:
+    var(--epic-glow);
+
+}
+
+
+/* =========================================================
+   32. LEGENDARY
+   ========================================================= */
+
+.reward-card.reward-legendary {
+
+  --reward-color:
+    var(--legendary-main);
+
+  --reward-soft:
+    var(--legendary-soft);
+
+  --reward-glow:
+    var(--legendary-glow);
+
+}
+
+
+/* =========================================================
+   33. LEGENDARY SPECIAL EFFECT
+   ========================================================= */
+
+.reward-card.reward-legendary {
+
+  animation:
+    legendaryTaskGlow
+    1s
+    ease-in-out
+    infinite
+    alternate;
+
+}
+
+
+@keyframes legendaryTaskGlow {
+
+  from {
+
+    box-shadow:
+      0 0 12px
+        var(--legendary-glow),
+
+      0 0 32px
+        rgba(245,185,66,0.55);
+
+  }
+
+  to {
+
+    box-shadow:
+      0 0 20px
+        var(--legendary-glow),
+
+      0 0 65px
+        rgba(245,185,66,0.85);
+
+  }
+
+}
+
+
+/* =========================================================
+   34. RESPONSIVE
+   ========================================================= */
+
+@media (
+  max-width: 1050px
+) {
+
+  .reward-overlay {
+    bottom: 285px;
+  }
+
+}
+
+
+@media (
+  max-width: 750px
+) {
+
+  .reward-overlay {
+    bottom: 325px;
+
+    width:
+      min(
+        560px,
+        92vw
+      );
+  }
+
+
+  .reward-card {
+    min-height: 125px;
+
+    padding:
+      16px
+      25px;
+  }
+
+
+  .reward-icon {
+    display: none;
+  }
+
+
+  .reward-task {
+    font-size:
+      clamp(
+        20px,
+        5vw,
+        32px
+      );
+  }
+
+}
+
+
+@media (
+  max-width: 430px
+) {
+
+  .reward-overlay {
+    bottom: 255px;
+  }
+
+
+  .reward-card {
+    min-height: 105px;
+
+    padding:
+      13px
+      15px;
+  }
+
+
+  .reward-rarity {
+    font-size: 9px;
+  }
+
+
+  .reward-label {
+    font-size: 7px;
+  }
+
+
+  .reward-task {
+    font-size:
+      clamp(
+        17px,
+        6vw,
+        25px
+      );
+  }
+
 }
 
 
