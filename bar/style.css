@@ -1,12 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@600;700;800;900&display=swap');
 /* =========================================================
-   THUNDER NEON TRANSPARENT THEME
-   - Fondo transparente
-   - Bordes neon
-   - Letras tipo neon pink/purple/blue
-   - Animación estilo rayo / flicker
-   - GOAL transparente y fill del color de las letras
-   - En GOAL, letras con interior negro
+   PINK NEON PILL — TRANSPARENT FIX
+   Based on the supplied reference:
+   - Fully transparent interior/background
+   - Thick rounded neon-pink border
+   - Pink glow around the border
+   - Darker pink/magenta gradient lettering
+   - GOAL remains transparent and fills with neon pink
 ========================================================= */
 
 /* ==========================================
@@ -539,228 +539,115 @@ body{
 }
 
 
-/* ===== THUNDER NEON TRANSPARENT FINAL OVERRIDES ===== */
+/* ===== TRANSPARENT FIX OVERRIDES ===== */
 :root{
-  --tnt-cyan:#60f3ff;
-  --tnt-cyan-soft:#98fbff;
-  --tnt-pink:#ff5dc6;
-  --tnt-pink-soft:#ff8fe0;
-  --tnt-purple:#9256ff;
-  --tnt-deep:#0a0613;
-  --tnt-black:#040404;
-  --tnt-white:#ffffff;
+  --pnp-pink:#f28bc5;
+  --pnp-pink-hi:#ffd0e8;
+  --pnp-pink-mid:#f46bab;
+  --pnp-magenta:#c52d72;
+  --pnp-magenta-dark:#7b1948;
+  --pnp-deep:#35101f;
 }
 
-@keyframes neonBorderPulse{
+@keyframes pnpGlowPulse{
   0%,100%{
     box-shadow:
-      0 0 0 1px rgba(96,243,255,.30),
-      0 0 10px rgba(96,243,255,.28),
-      0 0 18px rgba(255,93,198,.18),
-      inset 0 0 8px rgba(146,86,255,.12);
+      0 0 0 2px rgba(242,139,197,.18),
+      0 0 8px rgba(242,139,197,.34),
+      0 0 15px rgba(244,107,171,.18);
   }
   50%{
     box-shadow:
-      0 0 0 1px rgba(255,93,198,.35),
-      0 0 14px rgba(96,243,255,.34),
-      0 0 24px rgba(255,93,198,.24),
-      0 0 34px rgba(146,86,255,.16),
-      inset 0 0 10px rgba(146,86,255,.18);
+      0 0 0 2px rgba(242,139,197,.26),
+      0 0 11px rgba(242,139,197,.46),
+      0 0 20px rgba(244,107,171,.25);
   }
 }
 
-@keyframes thunderFlicker{
-  0%,18%,22%,35%,62%,100%{
-    opacity:1;
-    filter:brightness(1) saturate(1);
-  }
-  19%{
-    opacity:.92;
-    filter:brightness(1.08) saturate(1.06);
-  }
-  20%{
-    opacity:.72;
-    filter:brightness(.92) saturate(1);
-  }
-  21%{
-    opacity:1;
-    filter:brightness(1.10) saturate(1.08);
-  }
-  36%{
-    opacity:.86;
-    filter:brightness(1.12) saturate(1.12);
-  }
-  37%{
-    opacity:.76;
-  }
-  38%{
-    opacity:1;
-  }
-  63%{
-    opacity:.88;
-    filter:brightness(1.08);
-  }
-  64%{
-    opacity:.78;
-  }
-  65%{
-    opacity:1;
-  }
-}
-
-@keyframes lightningSweep{
-  0%{
-    transform:translateX(-130%) skewX(-18deg);
-    opacity:0;
-  }
-  8%{opacity:.05}
-  18%{opacity:.20}
-  30%{opacity:.55}
-  38%{opacity:.10}
-  46%{opacity:.42}
-  60%{opacity:.08}
-  100%{
-    transform:translateX(240%) skewX(-18deg);
-    opacity:0;
-  }
-}
-
-@keyframes textElectric{
+@keyframes pnpTextGlow{
   0%,100%{
+    filter:brightness(1);
     text-shadow:
-      0 0 2px rgba(255,255,255,.85),
-      0 0 6px rgba(96,243,255,.58),
-      0 0 12px rgba(255,93,198,.42),
-      0 0 20px rgba(146,86,255,.22);
+      0 1px 0 rgba(70,10,38,.92),
+      0 0 3px rgba(255,182,219,.30),
+      0 0 7px rgba(244,107,171,.15);
   }
   50%{
+    filter:brightness(1.05);
     text-shadow:
-      0 0 3px rgba(255,255,255,.95),
-      0 0 8px rgba(96,243,255,.70),
-      0 0 16px rgba(255,93,198,.54),
-      0 0 28px rgba(146,86,255,.28);
+      0 1px 0 rgba(70,10,38,.92),
+      0 0 4px rgba(255,182,219,.42),
+      0 0 9px rgba(244,107,171,.22);
   }
 }
 
+html,
 body{
-  color:#fff;
-  font-family:'Inter',Arial,sans-serif;
   background:transparent !important;
 }
 
 .title,
 .goal-title,
 .timer-title{
-  font-family:'Anton',Impact,sans-serif !important;
-  font-weight:400 !important;
-  letter-spacing:.02em !important;
+  font-family:'Fredoka','Arial Rounded MT Bold',Arial,sans-serif !important;
+  font-weight:700 !important;
+  letter-spacing:.015em !important;
   text-transform:uppercase !important;
+
   color:transparent !important;
-  background:linear-gradient(180deg,#ffffff 0%, #9cf8ff 15%, #ff89de 45%, #a66eff 72%, #59efff 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-  -webkit-text-stroke:1.1px rgba(9,7,18,.80);
-  paint-order:stroke fill;
-  animation:textElectric 2.8s ease-in-out infinite, thunderFlicker 5.6s linear infinite !important;
-}
-
-.neon-shell{
-  position:relative;
-  overflow:hidden;
-  background:rgba(5,4,8,.06) !important;
-  border:1.5px solid rgba(96,243,255,.26) !important;
-  animation:neonBorderPulse 3.6s ease-in-out infinite !important;
-  backdrop-filter:blur(1px);
-}
-
-.neon-shell::before{
-  content:"";
-  position:absolute;
-  top:-14%;
-  left:-42%;
-  width:56%;
-  height:60%;
-  z-index:2;
-  border-radius:999px;
   background:
     linear-gradient(
-      100deg,
-      transparent 0%,
-      rgba(96,243,255,.06) 18%,
-      rgba(255,255,255,.18) 38%,
-      rgba(255,93,198,.34) 52%,
-      rgba(96,243,255,.18) 66%,
-      transparent 100%
-    );
-  filter:blur(5px);
-  pointer-events:none;
-  animation:lightningSweep 4.8s linear infinite;
-}
+      180deg,
+      #ffd4e9 0%,
+      #f494c2 18%,
+      #e667a4 42%,
+      #bd3774 68%,
+      #6f1a44 100%
+    ) !important;
 
-.neon-shell::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background:
-    linear-gradient(180deg,rgba(255,255,255,.05),transparent 26%),
-    radial-gradient(circle at 18% 18%,rgba(96,243,255,.06),transparent 22%),
-    radial-gradient(circle at 82% 72%,rgba(255,93,198,.06),transparent 24%);
-}
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
 
-.electric-text{
-  color:transparent !important;
-  background:linear-gradient(180deg,#ffffff 0%, #9cf8ff 15%, #ff89de 45%, #a66eff 72%, #59efff 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-  -webkit-text-stroke:.7px rgba(9,7,18,.78);
+  -webkit-text-stroke:1.15px rgba(70,12,40,.90);
   paint-order:stroke fill;
-  text-shadow:
-    0 0 2px rgba(255,255,255,.82),
-    0 0 6px rgba(96,243,255,.48),
-    0 0 10px rgba(255,93,198,.36);
-  animation:textElectric 2.8s ease-in-out infinite, thunderFlicker 5.6s linear infinite !important;
-}
 
-/* ========================= GOAL ========================= */
+  animation:pnpTextGlow 3.2s ease-in-out infinite !important;
+}
 
 #goal-wrapper{
   position:relative !important;
   isolation:isolate !important;
   width:82px !important;
   overflow:hidden !important;
-  border-radius:29px !important;
-  background:rgba(5,4,8,.04) !important;
-  border:1.5px solid rgba(96,243,255,.26) !important;
-  animation:neonBorderPulse 3.6s ease-in-out infinite !important;
-  backdrop-filter:blur(1px);
+  border-radius:34px !important;
+
+  background:transparent !important;
+  background-color:transparent !important;
+
+  border:5px solid var(--pnp-pink) !important;
+
+  box-shadow:none !important;
+  animation:pnpGlowPulse 3.6s ease-in-out infinite !important;
 }
+
 #goal-wrapper::before{
   content:"";
   position:absolute !important;
-  top:-12% !important;
-  left:-52% !important;
-  width:92% !important;
-  height:36% !important;
+  inset:5px !important;
   z-index:4 !important;
-  border-radius:999px !important;
-  background:linear-gradient(100deg,transparent 0%,rgba(96,243,255,.06) 18%,rgba(255,255,255,.18) 38%,rgba(255,93,198,.34) 52%,rgba(96,243,255,.18) 66%,transparent 100%) !important;
-  filter:blur(5px) !important;
+  border-radius:27px !important;
+  border:1px solid rgba(255,255,255,.035) !important;
+  background:transparent !important;
+  box-shadow:none !important;
   pointer-events:none !important;
-  animation:lightningSweep 4.8s linear infinite !important;
-}
-#goal-wrapper::after{
-  content:"";
-  position:absolute !important;
-  inset:0 !important;
-  z-index:0 !important;
-  pointer-events:none !important;
-  background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 26%),radial-gradient(circle at 18% 18%,rgba(96,243,255,.06),transparent 22%),radial-gradient(circle at 82% 72%,rgba(255,93,198,.06),transparent 24%) !important;
 }
 
+#goal-wrapper::after{
+  display:none !important;
+}
+
+/* Goal fill loads with the same neon pink from the border */
 #bar-fill{
   position:absolute !important;
   left:0 !important;
@@ -768,22 +655,34 @@ body{
   z-index:2 !important;
   width:100% !important;
   border-radius:0 0 28px 28px !important;
+
   background:
-    linear-gradient(180deg,#60f3ff 0%, #ff61cb 36%, #a06cff 66%, #60f3ff 100%) !important;
+    linear-gradient(
+      180deg,
+      #f8acd1 0%,
+      #f28bc5 38%,
+      #e36cab 68%,
+      #c94d8c 100%
+    ) !important;
+
   box-shadow:
-    inset 0 0 10px rgba(255,255,255,.08),
-    0 0 12px rgba(96,243,255,.20),
-    0 0 18px rgba(255,93,198,.14) !important;
-  opacity:.88 !important;
+    inset 5px 0 10px rgba(255,255,255,.12),
+    inset -5px 0 10px rgba(114,29,67,.10),
+    0 -2px 10px rgba(242,139,197,.22) !important;
 }
+
 #bar-fill::before{
-  height:5px !important;
-  background:#ffffff !important;
-  box-shadow:0 0 8px rgba(96,243,255,.70),0 0 10px rgba(255,93,198,.32) !important;
+  height:6px !important;
+  background:
+    linear-gradient(90deg,#ffd7eb,#f28bc5,#ffd7eb) !important;
+  box-shadow:
+    0 0 7px rgba(255,205,231,.74),
+    0 0 12px rgba(242,139,197,.34) !important;
 }
+
 #bar-fill::after{
-  background:#ffffff !important;
-  box-shadow:0 0 6px rgba(96,243,255,.72) !important;
+  background:#ffd7eb !important;
+  box-shadow:0 0 6px rgba(255,205,231,.72) !important;
 }
 
 .goal-label{
@@ -802,40 +701,41 @@ body{
   transform:translate(-50%,-50%) rotate(-90deg) !important;
   transform-origin:center !important;
   min-width:max-content !important;
+
   margin:0 !important;
-  padding:8px 14px 9px !important;
-  border-radius:12px !important;
-  background:rgba(5,4,8,.22) !important;
-  border:1px solid rgba(96,243,255,.14) !important;
+  padding:7px 12px 8px !important;
+
+  background:
+    linear-gradient(
+      180deg,
+      #efa0c5 0%,
+      #d85b96 35%,
+      #9a285e 68%,
+      #561434 100%
+    ) !important;
+
+  border:none !important;
+  box-shadow:none !important;
+
   font-size:22px !important;
   line-height:1 !important;
   white-space:nowrap !important;
   text-align:center !important;
 
-  /* Interior negro como pidió el usuario */
-  color:#060606 !important;
-  background-image:none !important;
-  -webkit-background-clip:border-box !important;
-  background-clip:border-box !important;
-  -webkit-text-fill-color:#060606 !important;
-  -webkit-text-stroke:1.4px rgba(112,249,255,.95) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+
+  -webkit-text-stroke:1.05px rgba(55,9,33,.88) !important;
+
   text-shadow:
-    0 0 3px rgba(255,255,255,.75),
-    0 0 8px rgba(96,243,255,.60),
-    0 0 14px rgba(255,93,198,.42),
-    0 0 20px rgba(146,86,255,.20) !important;
-  animation:textElectric 2.8s ease-in-out infinite, thunderFlicker 5.6s linear infinite !important;
+    0 1px 0 rgba(0,0,0,.80),
+    0 0 4px rgba(242,139,197,.18) !important;
 }
-.goal-title::before{display:none !important;}
+
+.goal-title::before,
 .goal-title::after{
-  content:"" !important;
-  position:absolute !important;
-  left:14% !important;
-  right:14% !important;
-  bottom:4px !important;
-  height:2px !important;
-  background:linear-gradient(90deg,transparent,rgba(96,243,255,.64),rgba(255,93,198,.64),transparent) !important;
-  box-shadow:none !important;
+  display:none !important;
 }
 
 .goal-amount{
@@ -846,236 +746,28 @@ body{
   transform:translateX(-50%) rotate(-90deg) !important;
   transform-origin:center !important;
   min-width:max-content !important;
+
   margin:0 !important;
-  padding:8px 13px 9px !important;
+  padding:7px 11px 8px !important;
+
   border-radius:12px !important;
-  background:rgba(5,4,8,.22) !important;
-  border:1px solid rgba(255,255,255,.14) !important;
+
+  background:rgba(242,139,197,.10) !important;
+  border:1px solid rgba(242,139,197,.12) !important;
+
+  color:#7a1d49 !important;
+
   font-family:'Inter',Arial,sans-serif !important;
   font-size:19px !important;
   font-weight:900 !important;
   line-height:1 !important;
+
+  text-shadow:none !important;
   white-space:nowrap !important;
   text-align:center !important;
-
-  /* Interior negro como pidió el usuario */
-  color:#060606 !important;
-  -webkit-text-fill-color:#060606 !important;
-  -webkit-text-stroke:1.15px rgba(112,249,255,.92) !important;
-  paint-order:stroke fill !important;
-  text-shadow:
-    0 0 3px rgba(255,255,255,.72),
-    0 0 7px rgba(96,243,255,.56),
-    0 0 12px rgba(255,93,198,.36) !important;
-  animation:textElectric 2.8s ease-in-out infinite, thunderFlicker 5.6s linear infinite !important;
 }
+
 .goal-amount::before,
 .goal-amount::after{
   display:none !important;
-}
-
-
-/* =========================================================
-   REFERENCE LETTERING COLOR CORRECTION
-   Recreates the actual reference lettering:
-   HOT PINK / MAGENTA body + VIOLET depth + CYAN/BLUE glow
-========================================================= */
-
-:root{
-  --ref-hot-pink:#ff4fd2;
-  --ref-pink:#f568d8;
-  --ref-magenta:#d744d4;
-  --ref-violet:#8f55ff;
-  --ref-blue:#5c7dff;
-  --ref-cyan:#66efff;
-  --ref-dark:#080712;
-}
-
-/* Stronger electric animation matching the reference */
-@keyframes referenceLetterPulse{
-  0%,100%{
-    filter:brightness(1) saturate(1.05);
-    text-shadow:
-      -1px 0 0 rgba(102,239,255,.72),
-      1px 0 0 rgba(143,85,255,.62),
-      0 0 3px rgba(255,79,210,.92),
-      0 0 7px rgba(255,79,210,.64),
-      0 0 11px rgba(102,239,255,.46),
-      0 0 18px rgba(92,125,255,.28);
-  }
-  46%{
-    filter:brightness(1.10) saturate(1.15);
-    text-shadow:
-      -1px 0 0 rgba(102,239,255,.90),
-      1px 0 0 rgba(143,85,255,.78),
-      0 0 4px rgba(255,79,210,1),
-      0 0 9px rgba(255,79,210,.78),
-      0 0 15px rgba(102,239,255,.62),
-      0 0 24px rgba(92,125,255,.38);
-  }
-  49%{
-    filter:brightness(.92) saturate(1);
-  }
-  52%{
-    filter:brightness(1.14) saturate(1.18);
-  }
-}
-
-/* Main headings: pink/magenta/violet fill, cyan edge */
-.title,
-.timer-title{
-  color:transparent !important;
-  background:
-    linear-gradient(
-      180deg,
-      #ffb4ef 0%,
-      #ff69d7 16%,
-      #ff4fc9 38%,
-      #da43cf 57%,
-      #a557f5 76%,
-      #637eff 100%
-    ) !important;
-  -webkit-background-clip:text !important;
-  background-clip:text !important;
-  -webkit-text-fill-color:transparent !important;
-
-  /* dark contour + cyan outside edge */
-  -webkit-text-stroke:1.15px rgba(8,7,18,.96) !important;
-  paint-order:stroke fill !important;
-
-  text-shadow:
-    -1px 0 0 rgba(102,239,255,.74),
-    1px 0 0 rgba(143,85,255,.62),
-    0 0 3px rgba(255,79,210,.92),
-    0 0 7px rgba(255,79,210,.62),
-    0 0 11px rgba(102,239,255,.44),
-    0 0 18px rgba(92,125,255,.26) !important;
-
-  animation:
-    referenceLetterPulse 2.7s ease-in-out infinite,
-    thunderFlicker 5.6s linear infinite !important;
-}
-
-/* MVP tipper names and amounts use the same reference palette */
-.tip .name,
-.tip .amount,
-.rank-icon,
-#timer-value{
-  color:transparent !important;
-  background:
-    linear-gradient(
-      180deg,
-      #ffb5f0 0%,
-      #ff63d4 20%,
-      #f44ccb 42%,
-      #c447d5 62%,
-      #8b59f7 80%,
-      #637eff 100%
-    ) !important;
-  -webkit-background-clip:text !important;
-  background-clip:text !important;
-  -webkit-text-fill-color:transparent !important;
-  -webkit-text-stroke:.78px rgba(8,7,18,.94) !important;
-  paint-order:stroke fill !important;
-
-  text-shadow:
-    -1px 0 0 rgba(102,239,255,.62),
-    1px 0 0 rgba(143,85,255,.52),
-    0 0 3px rgba(255,79,210,.82),
-    0 0 7px rgba(102,239,255,.34) !important;
-
-  animation:
-    referenceLetterPulse 2.7s ease-in-out infinite,
-    thunderFlicker 5.6s linear infinite !important;
-}
-
-/* Keep the chips transparent/dark even though the text uses background-clip */
-.tip .amount,
-.rank-icon{
-  background-color:rgba(7,6,12,.16) !important;
-}
-
-/*
- GOAL:
- User requested black interiors in the lettering.
- We keep the inside black but give it the SAME pink/violet/cyan
- reference-colored multi-glow around the letters.
-*/
-.goal-title{
-  color:#050505 !important;
-  background-image:none !important;
-  -webkit-background-clip:border-box !important;
-  background-clip:border-box !important;
-  -webkit-text-fill-color:#050505 !important;
-
-  /* first pink/magenta edge, then cyan-looking glow via shadow */
-  -webkit-text-stroke:1.7px #f44cca !important;
-  paint-order:stroke fill !important;
-
-  text-shadow:
-    -1.2px 0 0 rgba(102,239,255,.92),
-    1.2px 0 0 rgba(143,85,255,.82),
-    0 0 3px rgba(255,79,210,1),
-    0 0 7px rgba(255,79,210,.78),
-    0 0 12px rgba(102,239,255,.58),
-    0 0 19px rgba(92,125,255,.34) !important;
-
-  animation:
-    thunderFlicker 5.6s linear infinite !important;
-}
-
-.goal-amount{
-  color:#050505 !important;
-  -webkit-text-fill-color:#050505 !important;
-  -webkit-text-stroke:1.45px #f44cca !important;
-  paint-order:stroke fill !important;
-
-  text-shadow:
-    -1px 0 0 rgba(102,239,255,.88),
-    1px 0 0 rgba(143,85,255,.76),
-    0 0 3px rgba(255,79,210,.96),
-    0 0 7px rgba(255,79,210,.68),
-    0 0 11px rgba(102,239,255,.50) !important;
-
-  animation:
-    thunderFlicker 5.6s linear infinite !important;
-}
-
-/* Match the reference palette in the neon borders too */
-#container,
-.timer-widget,
-#goal-wrapper{
-  border-color:rgba(102,239,255,.34) !important;
-  box-shadow:
-    0 0 0 1px rgba(143,85,255,.16),
-    0 0 10px rgba(102,239,255,.32),
-    0 0 18px rgba(255,79,210,.22),
-    0 0 28px rgba(143,85,255,.13),
-    inset 0 0 8px rgba(255,79,210,.08) !important;
-}
-
-/* Goal fill follows the exact lettering palette */
-#bar-fill{
-  background:
-    linear-gradient(
-      180deg,
-      #ff65d5 0%,
-      #f34acb 27%,
-      #c346db 50%,
-      #8e58f7 73%,
-      #627fff 88%,
-      #64efff 100%
-    ) !important;
-
-  box-shadow:
-    inset 0 0 9px rgba(255,255,255,.08),
-    0 0 10px rgba(255,79,210,.32),
-    0 0 16px rgba(102,239,255,.28) !important;
-}
-
-#bar-fill::before{
-  background:linear-gradient(90deg,#67efff,#ff55d0,#9159ff,#67efff) !important;
-  box-shadow:
-    0 0 6px rgba(102,239,255,.85),
-    0 0 10px rgba(255,79,210,.56) !important;
 }
