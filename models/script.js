@@ -154,6 +154,43 @@ const MODEL_SLOTS = {
   ],
 
 
+    Charlotte: [
+    {
+      start: "09:00",
+      label: "10:00 AM VENEZUELA / 9:00 AM COLOMBIA"
+    },
+    {
+      start: "10:00",
+      label: "11:00 AM VENEZUELA / 10:00 AM COLOMBIA"
+    },
+    {
+      start: "11:00",
+      label: "12:00 PM VENEZUELA / 11:00 AM COLOMBIA"
+    },
+    {
+      start: "12:00",
+      label: "1:00 PM VENEZUELA / 12:00 PM COLOMBIA"
+    },
+
+    {
+      start: "19:00",
+      label: "8:00 PM VENEZUELA / 7:00 PM COLOMBIA"
+    },
+    {
+      start: "20:00",
+      label: "9:00 PM VENEZUELA / 8:00 PM COLOMBIA"
+    },
+    {
+      start: "21:00",
+      label: "10:00 PM VENEZUELA / 9:00 PM COLOMBIA"
+    },
+    {
+      start: "22:00",
+      label: "11:00 PM VENEZUELA / 10:00 PM COLOMBIA"
+    }
+  ],
+
+
   Cassie: [
     {
       start: "09:00",
@@ -632,6 +669,54 @@ const MODEL_SLOTS = {
   ],
 
 
+    Aaliyah: [
+    {
+      start: "17:00",
+      label: "10:00 AM VENEZUELA / 5:00 PM KENYA"
+    },
+    {
+      start: "18:00",
+      label: "11:00 AM VENEZUELA / 6:00 PM KENYA"
+    },
+    {
+      start: "19:00",
+      label: "12:00 PM VENEZUELA / 7:00 PM KENYA"
+    },
+    {
+      start: "20:00",
+      label: "1:00 PM VENEZUELA / 8:00 PM KENYA"
+    },
+    {
+      start: "21:00",
+      label: "2:00 PM VENEZUELA / 9:00 PM KENYA"
+    },
+    {
+      start: "22:00",
+      label: "3:00 PM VENEZUELA / 10:00 PM KENYA"
+    },
+
+        {
+      start: "23:00",
+      label: "4:00 PM VENEZUELA / 11:00 PM KENYA"
+    },
+        {
+      start: "00:00",
+      label: "5:00 PM VENEZUELA / 12:00 AM KENYA"
+    },
+    {
+      start: "04:00",
+      label: "9:00 PM VENEZUELA / 4:00 AM KENYA"
+    },
+    {
+      start: "05:00",
+      label: "10:00 PM VENEZUELA / 5:00 AM KENYA"
+    },
+    {
+      start: "06:00",
+      label: "11:00 PM VENEZUELA / 6:00 AM KENYA"
+    }
+  ],
+
   // ─────────────────────────────────────────
   // SLOVAKIA
   // Después del cambio de octubre:
@@ -801,6 +886,7 @@ const MODEL_OFFSET_TO_EST = {
   Jade2: 0,
   Paula: 0,
   Maxine: 0,
+  Charlotte: 0,
 
   // Argentina
   Nana: 1,
@@ -810,6 +896,7 @@ const MODEL_OFFSET_TO_EST = {
 
   // Kenya
   Jade: 8,
+  Aaliyah: 8,
 
   // Slovakia — CET desde el 25 de octubre
   Sarah: 5,
