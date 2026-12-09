@@ -351,6 +351,11 @@ app.use(
 );
 
 app.use(
+  "/bag",
+  express.static(path.join(__dirname, "bag"))
+);
+
+app.use(
   "/penalties",
   express.static(path.join(__dirname, "penalties"))
 );
@@ -447,6 +452,12 @@ console.log(
   " -> /chest =>",
   path.join(__dirname, "chest")
 );
+
+console.log(
+  " -> /bag =>",
+  path.join(__dirname, "bag")
+);
+
 
 console.log(
   " -> /penalties =>",
