@@ -215,6 +215,11 @@ function initStreamPanel(panel) {
     groupId
   );
 
+  bindBagControls(
+  panel,
+  groupId
+);
+
   renderPenaltyPanel(
   panel,
   groupId
@@ -1152,7 +1157,218 @@ function bindTimerControls(
 }
 
 
+// ======================================================
+// CHRISTMAS MYSTERY BAG
+// PANEL 1 / GROUP 1
+// ======================================================
 
+function bindBagControls(
+  panel,
+  groupId
+) {
+
+  /*
+    El Mystery Bag pertenece
+    únicamente al Panel 1.
+  */
+
+  if (
+    groupId !== "group1"
+  ) {
+
+    return;
+
+  }
+
+
+  const openButton =
+    getAction(
+      panel,
+      "bag-open"
+    );
+
+
+  const resetButton =
+    getAction(
+      panel,
+      "bag-reset"
+    );
+
+
+  // ====================================================
+  // OPEN BAG
+  // ====================================================
+
+  openButton?.addEventListener(
+    "click",
+    () => {
+
+      openBagFromPanel(
+        panel,
+        groupId
+      );
+
+    }
+  );
+
+
+  // ====================================================
+  // RESET BAG
+  // ====================================================
+
+  resetButton?.addEventListener(
+    "click",
+    () => {
+
+      resetBagFromPanel(
+        panel,
+        groupId
+      );
+
+    }
+  );
+
+}
+
+
+// ======================================================
+// OPEN BAG
+// ======================================================
+
+function openBagFromPanel(
+  panel,
+  groupId
+) {
+
+  if (
+    groupId !== "group1"
+  ) {
+
+    return;
+
+  }
+
+
+  /*
+    El panel NO decide la acción.
+
+    Solamente le dice al widget:
+    "abre la bolsa".
+
+    Dentro del widget se calcula:
+
+    98% → Random Action
+     2% → Golden Ticket
+  */
+
+  sendToServer(
+    groupId,
+    "bagOpen"
+  );
+
+
+  const status =
+    getRole(
+      panel,
+      "bag-status"
+    );
+
+
+  if (
+    status
+  ) {
+
+    status.textContent =
+      "Mystery Bag opened!";
+
+    status.classList.add(
+      "show"
+    );
+
+
+    setTimeout(
+      () => {
+
+        status.classList.remove(
+          "show"
+        );
+
+      },
+      3000
+    );
+
+  }
+
+
+  console.log(
+    "[BAG PANEL] group1 → bagOpen"
+  );
+
+}
+
+
+// ======================================================
+// RESET BAG
+// ======================================================
+
+function resetBagFromPanel(
+  panel,
+  groupId
+) {
+
+  if (
+    groupId !== "group1"
+  ) {
+
+    return;
+
+  }
+
+
+  sendToServer(
+    groupId,
+    "bagReset"
+  );
+
+
+  const status =
+    getRole(
+      panel,
+      "bag-status"
+    );
+
+
+  if (
+    status
+  ) {
+
+    status.textContent =
+      "Mystery Bag reset.";
+
+    status.classList.add(
+      "show"
+    );
+
+
+    setTimeout(
+      () => {
+
+        status.classList.remove(
+          "show"
+        );
+
+      },
+      2500
+    );
+
+  }
+
+
+  console.log(
+    "[BAG PANEL] group1 → bagReset"
+  );
+
+}
 
 
 // ======================================================

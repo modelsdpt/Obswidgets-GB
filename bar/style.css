@@ -1,13 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@600;700;800;900&display=swap');
-/* =========================================================
-   PINK NEON PILL — TRANSPARENT FIX
-   Based on the supplied reference:
-   - Fully transparent interior/background
-   - Thick rounded neon-pink border
-   - Pink glow around the border
-   - Darker pink/magenta gradient lettering
-   - GOAL remains transparent and fills with neon pink
-========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@600;700;800;900&display=swap');
+/* CHRISTMAS NEON THEME
+Red -> dark green, moving snowflakes, white neon text,
+and red/green neon accent lines.
+*/
 
 /* ==========================================
    GOAL BAR – MODERN BLACK / WHITE / PINK THEME
@@ -539,80 +534,43 @@ body{
 }
 
 
-/* ===== TRANSPARENT FIX OVERRIDES ===== */
+/* ===== CHRISTMAS NEON FINAL OVERRIDES ===== */
 :root{
-  --pnp-pink:#f28bc5;
-  --pnp-pink-hi:#ffd0e8;
-  --pnp-pink-mid:#f46bab;
-  --pnp-magenta:#c52d72;
-  --pnp-magenta-dark:#7b1948;
-  --pnp-deep:#35101f;
+  --xmas-red:#d62828;
+  --xmas-red-deep:#8e1515;
+  --xmas-green:#0d5c3a;
+  --xmas-green-deep:#07351f;
+  --xmas-white:#ffffff;
 }
-
-@keyframes pnpGlowPulse{
-  0%,100%{
-    box-shadow:
-      0 0 0 2px rgba(242,139,197,.18),
-      0 0 8px rgba(242,139,197,.34),
-      0 0 15px rgba(244,107,171,.18);
-  }
-  50%{
-    box-shadow:
-      0 0 0 2px rgba(242,139,197,.26),
-      0 0 11px rgba(242,139,197,.46),
-      0 0 20px rgba(244,107,171,.25);
-  }
+@keyframes xmasGlow{
+  0%,100%{box-shadow:0 0 8px rgba(214,40,40,.18),0 0 12px rgba(13,92,58,.16),inset 0 1px 0 rgba(255,255,255,.08)}
+  50%{box-shadow:0 0 14px rgba(214,40,40,.30),0 0 20px rgba(13,92,58,.24),inset 0 1px 0 rgba(255,255,255,.12)}
 }
-
-@keyframes pnpTextGlow{
-  0%,100%{
-    filter:brightness(1);
-    text-shadow:
-      0 1px 0 rgba(70,10,38,.92),
-      0 0 3px rgba(255,182,219,.30),
-      0 0 7px rgba(244,107,171,.15);
-  }
-  50%{
-    filter:brightness(1.05);
-    text-shadow:
-      0 1px 0 rgba(70,10,38,.92),
-      0 0 4px rgba(255,182,219,.42),
-      0 0 9px rgba(244,107,171,.22);
-  }
+@keyframes snowFallA{
+  0%{transform:translateY(-12%) translateX(0)}
+  100%{transform:translateY(118%) translateX(8px)}
 }
-
-html,
+@keyframes snowFallB{
+  0%{transform:translateY(-20%) translateX(0)}
+  100%{transform:translateY(120%) translateX(-10px)}
+}
+@keyframes xmasTextPulse{
+  0%,100%{text-shadow:0 1px 0 rgba(0,0,0,.90),0 0 4px rgba(255,255,255,.60),0 0 8px rgba(214,40,40,.20),0 0 10px rgba(13,92,58,.16)}
+  50%{text-shadow:0 1px 0 rgba(0,0,0,.95),0 0 6px rgba(255,255,255,.85),0 0 12px rgba(214,40,40,.30),0 0 14px rgba(13,92,58,.24)}
+}
 body{
-  background:transparent !important;
+  color:#fff;
+  font-family:'Inter',Arial,sans-serif;
 }
-
-.title,
-.goal-title,
-.timer-title{
-  font-family:'Fredoka','Arial Rounded MT Bold',Arial,sans-serif !important;
-  font-weight:700 !important;
-  letter-spacing:.015em !important;
-  text-transform:uppercase !important;
-
-  color:transparent !important;
-  background:
-    linear-gradient(
-      180deg,
-      #ffd4e9 0%,
-      #f494c2 18%,
-      #e667a4 42%,
-      #bd3774 68%,
-      #6f1a44 100%
-    ) !important;
-
-  -webkit-background-clip:text !important;
-  background-clip:text !important;
-  -webkit-text-fill-color:transparent !important;
-
-  -webkit-text-stroke:1.15px rgba(70,12,40,.90);
+.title,.goal-title,.timer-title{
+  font-family:'Anton',Impact,sans-serif !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  -webkit-text-stroke:1.1px rgba(15,15,15,.88);
   paint-order:stroke fill;
-
-  animation:pnpTextGlow 3.2s ease-in-out infinite !important;
+  text-transform:uppercase !important;
+  letter-spacing:.02em !important;
+  animation:xmasTextPulse 3s ease-in-out infinite !important;
 }
 
 #goal-wrapper{
@@ -620,34 +578,36 @@ body{
   isolation:isolate !important;
   width:82px !important;
   overflow:hidden !important;
-  border-radius:34px !important;
-
-  background:transparent !important;
-  background-color:transparent !important;
-
-  border:5px solid var(--pnp-pink) !important;
-
-  box-shadow:none !important;
-  animation:pnpGlowPulse 3.6s ease-in-out infinite !important;
+  border-radius:29px !important;
+  background:linear-gradient(180deg,#b91c1c 0%,#8e1515 35%,#0d5c3a 68%,#07351f 100%) !important;
+  border:2px solid rgba(255,255,255,.14) !important;
+  animation:xmasGlow 3.8s ease-in-out infinite !important;
 }
-
 #goal-wrapper::before{
   content:"";
   position:absolute !important;
-  inset:5px !important;
+  inset:-18% 0 0 0 !important;
+  z-index:1 !important;
+  pointer-events:none !important;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255,255,255,.84) 0 2px, transparent 3px),
+    radial-gradient(circle at 42% 4%, rgba(255,255,255,.62) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 68% 20%, rgba(255,255,255,.80) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 8%, rgba(255,255,255,.62) 0 1.5px, transparent 2.5px);
+  border:none !important;
+  animation:snowFallA 11s linear infinite !important;
+  opacity:.72;
+}
+#goal-wrapper::after{
+  content:"";
+  position:absolute !important;
+  inset:4px !important;
   z-index:4 !important;
-  border-radius:27px !important;
-  border:1px solid rgba(255,255,255,.035) !important;
-  background:transparent !important;
-  box-shadow:none !important;
+  border-radius:24px !important;
+  border:1px solid rgba(255,255,255,.07) !important;
+  background:none !important;
   pointer-events:none !important;
 }
-
-#goal-wrapper::after{
-  display:none !important;
-}
-
-/* Goal fill loads with the same neon pink from the border */
 #bar-fill{
   position:absolute !important;
   left:0 !important;
@@ -655,36 +615,18 @@ body{
   z-index:2 !important;
   width:100% !important;
   border-radius:0 0 28px 28px !important;
-
-  background:
-    linear-gradient(
-      180deg,
-      #f8acd1 0%,
-      #f28bc5 38%,
-      #e36cab 68%,
-      #c94d8c 100%
-    ) !important;
-
-  box-shadow:
-    inset 5px 0 10px rgba(255,255,255,.12),
-    inset -5px 0 10px rgba(114,29,67,.10),
-    0 -2px 10px rgba(242,139,197,.22) !important;
+  background:linear-gradient(180deg,#ff4d4d 0%,#d62828 26%,#f6f6f6 50%,#1ec56d 70%,#0d5c3a 100%) !important;
+  box-shadow:inset 5px 0 9px rgba(255,255,255,.08),inset -5px 0 9px rgba(0,0,0,.10),0 -2px 10px rgba(255,255,255,.08) !important;
 }
-
 #bar-fill::before{
-  height:6px !important;
-  background:
-    linear-gradient(90deg,#ffd7eb,#f28bc5,#ffd7eb) !important;
-  box-shadow:
-    0 0 7px rgba(255,205,231,.74),
-    0 0 12px rgba(242,139,197,.34) !important;
+  height:5px !important;
+  background:linear-gradient(90deg,#ff4d4d,#ffffff,#1ec56d) !important;
+  box-shadow:0 0 7px rgba(255,77,77,.34),0 0 9px rgba(30,197,109,.28) !important;
 }
-
 #bar-fill::after{
-  background:#ffd7eb !important;
-  box-shadow:0 0 6px rgba(255,205,231,.72) !important;
+  background:#fff !important;
+  box-shadow:0 0 5px rgba(255,255,255,.70) !important;
 }
-
 .goal-label{
   position:absolute !important;
   inset:0 !important;
@@ -692,7 +634,6 @@ body{
   display:block !important;
   pointer-events:none !important;
 }
-
 .goal-title{
   position:absolute !important;
   top:50% !important;
@@ -701,43 +642,31 @@ body{
   transform:translate(-50%,-50%) rotate(-90deg) !important;
   transform-origin:center !important;
   min-width:max-content !important;
-
   margin:0 !important;
-  padding:7px 12px 8px !important;
-
-  background:
-    linear-gradient(
-      180deg,
-      #efa0c5 0%,
-      #d85b96 35%,
-      #9a285e 68%,
-      #561434 100%
-    ) !important;
-
-  border:none !important;
-  box-shadow:none !important;
-
+  padding:8px 14px 9px !important;
+  border-radius:12px !important;
+  background:rgba(0,0,0,.22) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
   font-size:22px !important;
   line-height:1 !important;
   white-space:nowrap !important;
   text-align:center !important;
-
-  -webkit-background-clip:text !important;
-  background-clip:text !important;
-  -webkit-text-fill-color:transparent !important;
-
-  -webkit-text-stroke:1.05px rgba(55,9,33,.88) !important;
-
-  text-shadow:
-    0 1px 0 rgba(0,0,0,.80),
-    0 0 4px rgba(242,139,197,.18) !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  -webkit-text-stroke:1px rgba(10,10,10,.90) !important;
+  text-shadow:0 1px 0 rgba(0,0,0,.90),0 0 5px rgba(255,255,255,.60),0 0 8px rgba(214,40,40,.18),0 0 8px rgba(13,92,58,.16) !important;
 }
-
-.goal-title::before,
+.goal-title::before{display:none !important;}
 .goal-title::after{
-  display:none !important;
+  content:"" !important;
+  position:absolute !important;
+  left:14% !important;
+  right:14% !important;
+  bottom:4px !important;
+  height:3px !important;
+  background:linear-gradient(90deg,transparent,#ff4d4d,#ffffff,#20c46b,transparent) !important;
+  box-shadow:0 0 5px rgba(255,77,77,.28),0 0 6px rgba(32,196,107,.22) !important;
 }
-
 .goal-amount{
   position:absolute !important;
   left:50% !important;
@@ -746,28 +675,20 @@ body{
   transform:translateX(-50%) rotate(-90deg) !important;
   transform-origin:center !important;
   min-width:max-content !important;
-
   margin:0 !important;
-  padding:7px 11px 8px !important;
-
+  padding:8px 13px 9px !important;
   border-radius:12px !important;
-
-  background:rgba(242,139,197,.10) !important;
-  border:1px solid rgba(242,139,197,.12) !important;
-
-  color:#7a1d49 !important;
-
+  background:rgba(0,0,0,.24) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  -webkit-text-stroke:.55px rgba(10,10,10,.85) !important;
   font-family:'Inter',Arial,sans-serif !important;
   font-size:19px !important;
   font-weight:900 !important;
   line-height:1 !important;
-
-  text-shadow:none !important;
+  text-shadow:0 1px 0 rgba(0,0,0,.80) !important;
   white-space:nowrap !important;
   text-align:center !important;
 }
-
-.goal-amount::before,
-.goal-amount::after{
-  display:none !important;
-}
+.goal-amount::before,.goal-amount::after{display:none !important;}

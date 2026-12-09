@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Christmas Mystery Bag | Group 1</title>
+
+  <link
+    rel="stylesheet"
+    href="./style.css"
+  >
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       CHRISTMAS MYSTERY BAG
+       PANEL 1 / GROUP 1
+  ====================================================== -->
+
+  <main
+    id="bag-widget"
+    class="bag-widget"
+  >
+
+
+    <!-- ===================================================
+         RESULT / RANDOM ACTION
+         APARECE ENCIMA DE LA BOLSA
+    ==================================================== -->
+
+    <section
+      id="bag-result"
+      class="bag-result"
+      aria-hidden="true"
+    >
+
+
+      <div
+        id="result-card"
+        class="result-card"
+      >
+
+
+        <!-- TYPE -->
+
+        <div
+          id="result-type"
+          class="result-type"
+        >
+          MYSTERY BAG
+        </div>
+
+
+        <!-- ICON -->
+
+        <div
+          id="result-icon"
+          class="result-icon"
+        >
+          ★
+        </div>
+
+
+        <!-- LABEL -->
+
+        <span
+          id="result-label"
+          class="result-label"
+        >
+          YOUR TASK
+        </span>
+
+
+        <!-- RESULT -->
+
+        <div
+          id="result-text"
+          class="result-text"
+        >
+          RANDOM ACTION
+        </div>
+
+
+        <!-- DECORATION -->
+
+        <div
+          class="result-decoration"
+          aria-hidden="true"
+        >
+
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </div>
+
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         GOLDEN TICKET RESULT
+
+         Este elemento será activado cuando ocurra
+         el resultado especial del 2%.
+    ==================================================== -->
+
+    <section
+      id="golden-ticket-overlay"
+      class="golden-ticket-overlay"
+      aria-hidden="true"
+    >
+
+
+      <div
+        id="golden-ticket"
+        class="golden-ticket"
+      >
+
+
+        <!-- LEFT -->
+
+        <div class="ticket-side">
+
+          <span class="ticket-star">
+            ★
+          </span>
+
+        </div>
+
+
+        <!-- CENTER -->
+
+        <div class="ticket-content">
+
+          <span class="ticket-small">
+            ULTRA RARE REWARD
+          </span>
+
+          <strong>
+            GOLDEN TICKET
+          </strong>
+
+          <span class="ticket-chance">
+            2% DROP
+          </span>
+
+        </div>
+
+
+        <!-- RIGHT -->
+
+        <div class="ticket-side">
+
+          <span class="ticket-star">
+            ★
+          </span>
+
+        </div>
+
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         BAG AREA
+    ==================================================== -->
+
+    <section
+      id="bag-area"
+      class="bag-area"
+    >
+
+
+      <!-- =================================================
+           BAG GLOW
+      ================================================== -->
+
+      <div
+        class="bag-glow"
+        aria-hidden="true"
+      ></div>
+
+
+
+      <!-- =================================================
+           CHRISTMAS BAG
+      ================================================== -->
+
+      <div
+        id="mystery-bag"
+        class="mystery-bag"
+      >
+
+
+        <!-- ===============================================
+             BAG TOP / ROPE
+        ================================================ -->
+
+        <div class="bag-top">
+
+
+          <div class="bag-rope rope-left"></div>
+
+          <div class="bag-rope rope-right"></div>
+
+
+          <div class="bag-knot">
+
+            <span></span>
+
+          </div>
+
+
+        </div>
+
+
+
+        <!-- ===============================================
+             BAG OPENING
+        ================================================ -->
+
+        <div class="bag-opening">
+
+          <div class="bag-opening-inner"></div>
+
+        </div>
+
+
+
+        <!-- ===============================================
+             BAG BODY
+        ================================================ -->
+
+        <div class="bag-body">
+
+
+          <!-- TOP FOLD -->
+
+          <div class="bag-fold"></div>
+
+
+          <!-- CHRISTMAS PATCH -->
+
+          <div class="bag-emblem">
+
+            <span class="emblem-star">
+              ★
+            </span>
+
+            <span class="emblem-text">
+              MYSTERY
+            </span>
+
+          </div>
+
+
+          <!-- DECORATIVE STITCHES -->
+
+          <div
+            class="bag-stitches"
+            aria-hidden="true"
+          >
+
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+
+          </div>
+
+
+        </div>
+
+
+
+        <!-- ===============================================
+             LIGHT COMING FROM INSIDE
+        ================================================ -->
+
+        <div
+          class="bag-light"
+          aria-hidden="true"
+        ></div>
+
+
+      </div>
+
+
+
+      <!-- =================================================
+           BAG LABEL
+      ================================================== -->
+
+      <div class="bag-label">
+
+        <span class="bag-label-small">
+          RANDOM REWARD
+        </span>
+
+        <strong>
+          Christmas Mystery Bag
+        </strong>
+
+        <span class="bag-label-chance">
+          Golden Ticket Chance: 2%
+        </span>
+
+      </div>
+
+
+    </section>
+
+
+
+    <!-- ===================================================
+         PARTICLES
+    ==================================================== -->
+
+    <div
+      id="bag-particles"
+      class="bag-particles"
+      aria-hidden="true"
+    ></div>
+
+
+
+    <!-- ===================================================
+         CONNECTION
+    ==================================================== -->
+
+    <div
+      id="connection-indicator"
+      class="connection-indicator"
+    >
+
+      <span
+        id="connection-dot"
+        class="connection-dot"
+      ></span>
+
+      <span
+        id="connection-status"
+        class="connection-status"
+      >
+        OFFLINE
+      </span>
+
+    </div>
+
+
+  </main>
+
+
+
+  <!-- =====================================================
+       AUDIO
+  ====================================================== -->
+
+  <audio
+    id="bagOpenSound"
+    preload="auto"
+  ></audio>
+
+  <audio
+    id="bagRewardSound"
+    preload="auto"
+  ></audio>
+
+  <audio
+    id="goldenTicketSound"
+    preload="auto"
+  ></audio>
+
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script src="./script.js"></script>
+
+
+</body>
+
+</html>
