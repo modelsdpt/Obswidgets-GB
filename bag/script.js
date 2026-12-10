@@ -84,7 +84,7 @@ const BAG_ACTIONS = [
 
   "Cockrate 45s",
 
-  "YOU ARE A BADY BOY, WIN A COAL",
+  "YOU ARE A BAD BOY, WIN A COAL",
 
 
   /*

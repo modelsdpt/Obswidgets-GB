@@ -1,8 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@600;700;800;900&display=swap');
-/* CHRISTMAS NEON THEME
-Red -> dark green, moving snowflakes, white neon text,
-and red/green neon accent lines.
-*/
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@600;700;800;900&display=swap');
+/* =========================================================
+   CHRISTMAS RED SNOW THEME
+   - Bright Christmas red background
+   - Subtle darker red dot texture
+   - White serif lettering with dark shadow
+   - Falling snow animation
+   - GOAL stays centered and readable
+========================================================= */
 
 /* ==========================================
    GOAL BAR – MODERN BLACK / WHITE / PINK THEME
@@ -534,43 +538,55 @@ body{
 }
 
 
-/* ===== CHRISTMAS NEON FINAL OVERRIDES ===== */
+/* ===== CHRISTMAS RED SNOW FINAL OVERRIDES ===== */
 :root{
-  --xmas-red:#d62828;
-  --xmas-red-deep:#8e1515;
-  --xmas-green:#0d5c3a;
-  --xmas-green-deep:#07351f;
-  --xmas-white:#ffffff;
+  --crs-red:#d9151c;
+  --crs-red-2:#bd0e15;
+  --crs-red-dark:#8f0a10;
+  --crs-white:#ffffff;
+  --crs-shadow:#5e080d;
 }
-@keyframes xmasGlow{
-  0%,100%{box-shadow:0 0 8px rgba(214,40,40,.18),0 0 12px rgba(13,92,58,.16),inset 0 1px 0 rgba(255,255,255,.08)}
-  50%{box-shadow:0 0 14px rgba(214,40,40,.30),0 0 20px rgba(13,92,58,.24),inset 0 1px 0 rgba(255,255,255,.12)}
+
+@keyframes crsSnowA{
+  0%{transform:translateY(-18%) translateX(0)}
+  100%{transform:translateY(120%) translateX(8px)}
 }
-@keyframes snowFallA{
-  0%{transform:translateY(-12%) translateX(0)}
-  100%{transform:translateY(118%) translateX(8px)}
+@keyframes crsSnowB{
+  0%{transform:translateY(-24%) translateX(0)}
+  100%{transform:translateY(122%) translateX(-10px)}
 }
-@keyframes snowFallB{
-  0%{transform:translateY(-20%) translateX(0)}
-  100%{transform:translateY(120%) translateX(-10px)}
+@keyframes crsGlow{
+  0%,100%{
+    box-shadow:0 10px 26px rgba(120,0,8,.22),0 0 8px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.10);
+  }
+  50%{
+    box-shadow:0 12px 30px rgba(120,0,8,.28),0 0 14px rgba(255,255,255,.10),inset 0 1px 0 rgba(255,255,255,.14);
+  }
 }
-@keyframes xmasTextPulse{
-  0%,100%{text-shadow:0 1px 0 rgba(0,0,0,.90),0 0 4px rgba(255,255,255,.60),0 0 8px rgba(214,40,40,.20),0 0 10px rgba(13,92,58,.16)}
-  50%{text-shadow:0 1px 0 rgba(0,0,0,.95),0 0 6px rgba(255,255,255,.85),0 0 12px rgba(214,40,40,.30),0 0 14px rgba(13,92,58,.24)}
+@keyframes crsTextGlow{
+  0%,100%{
+    text-shadow:0 2px 0 rgba(95,5,10,.92),0 0 4px rgba(255,255,255,.25);
+  }
+  50%{
+    text-shadow:0 2px 0 rgba(95,5,10,.95),0 0 6px rgba(255,255,255,.42);
+  }
 }
+
 body{
   color:#fff;
   font-family:'Inter',Arial,sans-serif;
 }
+
 .title,.goal-title,.timer-title{
-  font-family:'Anton',Impact,sans-serif !important;
+  font-family:'Cinzel',Georgia,serif !important;
+  font-weight:700 !important;
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
-  -webkit-text-stroke:1.1px rgba(15,15,15,.88);
+  -webkit-text-stroke:.65px rgba(70,0,6,.72);
   paint-order:stroke fill;
+  letter-spacing:.025em !important;
   text-transform:uppercase !important;
-  letter-spacing:.02em !important;
-  animation:xmasTextPulse 3s ease-in-out infinite !important;
+  animation:crsTextGlow 3.2s ease-in-out infinite !important;
 }
 
 #goal-wrapper{
@@ -578,32 +594,34 @@ body{
   isolation:isolate !important;
   width:82px !important;
   overflow:hidden !important;
-  border-radius:29px !important;
-  background:linear-gradient(180deg,#b91c1c 0%,#8e1515 35%,#0d5c3a 68%,#07351f 100%) !important;
-  border:2px solid rgba(255,255,255,.14) !important;
-  animation:xmasGlow 3.8s ease-in-out infinite !important;
+  border-radius:26px !important;
+  background:
+    radial-gradient(circle, rgba(120,0,8,.22) 0 2px, transparent 3px) 0 0/17px 17px,
+    linear-gradient(180deg,#e31a22 0%,#d9151c 52%,#bd0e15 100%) !important;
+  border:1.5px solid rgba(255,255,255,.12) !important;
+  animation:crsGlow 4s ease-in-out infinite !important;
 }
 #goal-wrapper::before{
   content:"";
   position:absolute !important;
   inset:-18% 0 0 0 !important;
   z-index:1 !important;
+  border:none !important;
   pointer-events:none !important;
   background:
-    radial-gradient(circle at 18% 12%, rgba(255,255,255,.84) 0 2px, transparent 3px),
-    radial-gradient(circle at 42% 4%, rgba(255,255,255,.62) 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 68% 20%, rgba(255,255,255,.80) 0 2px, transparent 3px),
-    radial-gradient(circle at 88% 8%, rgba(255,255,255,.62) 0 1.5px, transparent 2.5px);
-  border:none !important;
-  animation:snowFallA 11s linear infinite !important;
-  opacity:.72;
+    radial-gradient(circle at 18% 10%, rgba(255,255,255,.90) 0 2px, transparent 3px),
+    radial-gradient(circle at 43% 4%, rgba(255,255,255,.62) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 67% 20%, rgba(255,255,255,.82) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 8%, rgba(255,255,255,.64) 0 1.5px, transparent 2.5px);
+  animation:crsSnowA 11s linear infinite !important;
+  opacity:.74;
 }
 #goal-wrapper::after{
   content:"";
   position:absolute !important;
   inset:4px !important;
   z-index:4 !important;
-  border-radius:24px !important;
+  border-radius:21px !important;
   border:1px solid rgba(255,255,255,.07) !important;
   background:none !important;
   pointer-events:none !important;
@@ -614,18 +632,18 @@ body{
   bottom:0 !important;
   z-index:2 !important;
   width:100% !important;
-  border-radius:0 0 28px 28px !important;
-  background:linear-gradient(180deg,#ff4d4d 0%,#d62828 26%,#f6f6f6 50%,#1ec56d 70%,#0d5c3a 100%) !important;
-  box-shadow:inset 5px 0 9px rgba(255,255,255,.08),inset -5px 0 9px rgba(0,0,0,.10),0 -2px 10px rgba(255,255,255,.08) !important;
+  border-radius:0 0 24px 24px !important;
+  background:linear-gradient(180deg,#ffffff 0%,#f7d7d9 18%,#e84249 48%,#c10f16 100%) !important;
+  box-shadow:inset 5px 0 9px rgba(255,255,255,.08),inset -5px 0 9px rgba(110,0,7,.10),0 -2px 9px rgba(255,255,255,.08) !important;
 }
 #bar-fill::before{
   height:5px !important;
-  background:linear-gradient(90deg,#ff4d4d,#ffffff,#1ec56d) !important;
-  box-shadow:0 0 7px rgba(255,77,77,.34),0 0 9px rgba(30,197,109,.28) !important;
+  background:linear-gradient(90deg,#ffffff,#ffb6bb,#ffffff) !important;
+  box-shadow:0 0 6px rgba(255,255,255,.62) !important;
 }
 #bar-fill::after{
   background:#fff !important;
-  box-shadow:0 0 5px rgba(255,255,255,.70) !important;
+  box-shadow:0 0 5px rgba(255,255,255,.65) !important;
 }
 .goal-label{
   position:absolute !important;
@@ -643,18 +661,17 @@ body{
   transform-origin:center !important;
   min-width:max-content !important;
   margin:0 !important;
-  padding:8px 14px 9px !important;
-  border-radius:12px !important;
-  background:rgba(0,0,0,.22) !important;
-  border:1px solid rgba(255,255,255,.14) !important;
+  padding:7px 12px 8px !important;
+  border-radius:11px !important;
+  background:rgba(120,0,8,.15) !important;
+  border:1px solid rgba(255,255,255,.10) !important;
   font-size:22px !important;
   line-height:1 !important;
   white-space:nowrap !important;
   text-align:center !important;
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
-  -webkit-text-stroke:1px rgba(10,10,10,.90) !important;
-  text-shadow:0 1px 0 rgba(0,0,0,.90),0 0 5px rgba(255,255,255,.60),0 0 8px rgba(214,40,40,.18),0 0 8px rgba(13,92,58,.16) !important;
+  -webkit-text-stroke:.8px rgba(70,0,6,.82) !important;
 }
 .goal-title::before{display:none !important;}
 .goal-title::after{
@@ -663,9 +680,9 @@ body{
   left:14% !important;
   right:14% !important;
   bottom:4px !important;
-  height:3px !important;
-  background:linear-gradient(90deg,transparent,#ff4d4d,#ffffff,#20c46b,transparent) !important;
-  box-shadow:0 0 5px rgba(255,77,77,.28),0 0 6px rgba(32,196,107,.22) !important;
+  height:2px !important;
+  background:linear-gradient(90deg,transparent,#fff,transparent) !important;
+  box-shadow:none !important;
 }
 .goal-amount{
   position:absolute !important;
@@ -676,19 +693,16 @@ body{
   transform-origin:center !important;
   min-width:max-content !important;
   margin:0 !important;
-  padding:8px 13px 9px !important;
-  border-radius:12px !important;
-  background:rgba(0,0,0,.24) !important;
-  border:1px solid rgba(255,255,255,.14) !important;
+  padding:8px 12px 9px !important;
+  border-radius:11px !important;
+  background:rgba(120,0,8,.18) !important;
+  border:1px solid rgba(255,255,255,.10) !important;
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
-  -webkit-text-stroke:.55px rgba(10,10,10,.85) !important;
-  font-family:'Inter',Arial,sans-serif !important;
+  -webkit-text-stroke:.45px rgba(70,0,6,.78) !important;
   font-size:19px !important;
   font-weight:900 !important;
-  line-height:1 !important;
-  text-shadow:0 1px 0 rgba(0,0,0,.80) !important;
+  text-shadow:0 1px 0 rgba(80,0,6,.72) !important;
   white-space:nowrap !important;
-  text-align:center !important;
 }
 .goal-amount::before,.goal-amount::after{display:none !important;}
