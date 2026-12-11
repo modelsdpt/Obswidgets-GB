@@ -1,11 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@600;700;800;900&display=swap');
 /* =========================================================
-   CHRISTMAS RED SNOW THEME
-   - Bright Christmas red background
-   - Subtle darker red dot texture
-   - White serif lettering with dark shadow
-   - Falling snow animation
-   - GOAL stays centered and readable
+   ORANGE -> CHRISTMAS RED
+   - Warm orange fading into true Christmas red
+   - White text
+   - Soft warm outline/glow, not yellow-dominant
+   - Cleaner holiday look
+   - GOAL remains centered and readable
 ========================================================= */
 
 /* ==========================================
@@ -585,37 +585,53 @@ body{
 }
 
 
-/* ===== CHRISTMAS RED SNOW FINAL OVERRIDES ===== */
+/* ===== ORANGE TO CHRISTMAS RED FINAL OVERRIDES ===== */
 :root{
-  --crs-red:#d9151c;
-  --crs-red-2:#bd0e15;
-  --crs-red-dark:#8f0a10;
-  --crs-white:#ffffff;
-  --crs-shadow:#5e080d;
+  --ocr-orange:#f28a22;
+  --ocr-orange2:#e56d18;
+  --ocr-red:#d92b24;
+  --ocr-xmas-red:#c81920;
+  --ocr-red-deep:#9f1117;
+  --ocr-warm:#ffb04a;
+  --ocr-white:#ffffff;
+  --ocr-deep:#681208;
 }
 
-@keyframes crsSnowA{
-  0%{transform:translateY(-18%) translateX(0)}
-  100%{transform:translateY(120%) translateX(8px)}
-}
-@keyframes crsSnowB{
-  0%{transform:translateY(-24%) translateX(0)}
-  100%{transform:translateY(122%) translateX(-10px)}
-}
-@keyframes crsGlow{
+@keyframes ocrGlow{
   0%,100%{
-    box-shadow:0 10px 26px rgba(120,0,8,.22),0 0 8px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.10);
+    box-shadow:
+      0 10px 24px rgba(110,24,8,.20),
+      0 0 8px rgba(255,176,74,.10),
+      0 0 10px rgba(200,25,32,.10),
+      inset 0 1px 0 rgba(255,255,255,.10);
   }
   50%{
-    box-shadow:0 12px 30px rgba(120,0,8,.28),0 0 14px rgba(255,255,255,.10),inset 0 1px 0 rgba(255,255,255,.14);
+    box-shadow:
+      0 12px 28px rgba(110,24,8,.26),
+      0 0 13px rgba(255,176,74,.16),
+      0 0 18px rgba(200,25,32,.16),
+      inset 0 1px 0 rgba(255,255,255,.14);
   }
 }
-@keyframes crsTextGlow{
+
+@keyframes ocrSheen{
+  0%{background-position:-140% 0,0 0}
+  50%{background-position:140% 0,0 0}
+  100%{background-position:-140% 0,0 0}
+}
+
+@keyframes ocrText{
   0%,100%{
-    text-shadow:0 2px 0 rgba(95,5,10,.92),0 0 4px rgba(255,255,255,.25);
+    text-shadow:
+      0 1px 0 rgba(95,12,5,.82),
+      0 0 3px rgba(255,255,255,.26),
+      0 0 6px rgba(255,176,74,.12);
   }
   50%{
-    text-shadow:0 2px 0 rgba(95,5,10,.95),0 0 6px rgba(255,255,255,.42);
+    text-shadow:
+      0 1px 0 rgba(95,12,5,.88),
+      0 0 5px rgba(255,255,255,.38),
+      0 0 8px rgba(200,25,32,.14);
   }
 }
 
@@ -624,103 +640,129 @@ body{
   font-family:'Inter',Arial,sans-serif;
 }
 
-.title,.goal-title,.timer-title{
-  font-family:'Cinzel',Georgia,serif !important;
+.title,
+.goal-title,
+.timer-title{
+  font-family:'Fredoka','Arial Rounded MT Bold',Arial,sans-serif !important;
   font-weight:700 !important;
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
-  -webkit-text-stroke:.65px rgba(70,0,6,.72);
+  -webkit-text-stroke:.85px rgba(92,14,7,.78);
   paint-order:stroke fill;
-  letter-spacing:.025em !important;
+  letter-spacing:.015em !important;
   text-transform:uppercase !important;
-  animation:crsTextGlow 3.2s ease-in-out infinite !important;
+  animation:ocrText 3.2s ease-in-out infinite !important;
 }
 
 #container{
   position:relative;
   overflow:hidden;
-  border-radius:24px;
+  border-radius:28px;
   padding:11px;
+
   background:
-    radial-gradient(circle, rgba(120,0,8,.26) 0 3px, transparent 4px) 0 0/20px 20px,
-    linear-gradient(180deg,#e31a22 0%,#d9151c 48%,#bd0e15 100%) !important;
-  border:1.5px solid rgba(255,255,255,.12) !important;
-  animation:crsGlow 4s ease-in-out infinite !important;
+    linear-gradient(110deg,transparent 0 34%,rgba(255,255,255,.12) 48%,transparent 62%),
+    linear-gradient(
+      135deg,
+      #f39428 0%,
+      #f28a22 18%,
+      #e56d18 35%,
+      #df4b1f 52%,
+      #d92b24 68%,
+      #c81920 84%,
+      #a91117 100%
+    ) !important;
+
+  background-size:220% 100%,100% 100% !important;
+  border:1.5px solid rgba(255,255,255,.14) !important;
+
+  animation:
+    ocrGlow 4s ease-in-out infinite,
+    ocrSheen 13s ease-in-out infinite !important;
 }
+
 #container::before{
   content:"";
   position:absolute;
-  inset:-20% 0 0 0;
+  inset:5px;
   z-index:0;
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.07) !important;
+  background:none !important;
+  box-shadow:none !important;
   pointer-events:none;
-  background:
-    radial-gradient(circle at 8% 8%, rgba(255,255,255,.95) 0 2px, transparent 3px),
-    radial-gradient(circle at 20% 22%, rgba(255,255,255,.65) 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 34% 6%, rgba(255,255,255,.82) 0 2px, transparent 3px),
-    radial-gradient(circle at 49% 18%, rgba(255,255,255,.72) 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 64% 4%, rgba(255,255,255,.88) 0 2px, transparent 3px),
-    radial-gradient(circle at 78% 24%, rgba(255,255,255,.68) 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 92% 10%, rgba(255,255,255,.92) 0 2px, transparent 3px);
-  border:none !important;
-  animation:crsSnowA 11s linear infinite;
-  opacity:.78;
 }
+
 #container::after{
   content:"";
   position:absolute;
-  inset:-24% 0 0 0;
+  inset:0;
   z-index:0;
   pointer-events:none;
   background:
-    radial-gradient(circle at 14% 16%, rgba(255,255,255,.45) 0 1px, transparent 2px),
-    radial-gradient(circle at 29% 4%, rgba(255,255,255,.55) 0 1.2px, transparent 2.2px),
-    radial-gradient(circle at 43% 28%, rgba(255,255,255,.42) 0 1px, transparent 2px),
-    radial-gradient(circle at 59% 10%, rgba(255,255,255,.50) 0 1.2px, transparent 2.2px),
-    radial-gradient(circle at 74% 20%, rgba(255,255,255,.44) 0 1px, transparent 2px),
-    radial-gradient(circle at 88% 5%, rgba(255,255,255,.56) 0 1.2px, transparent 2.2px);
-  animation:crsSnowB 16s linear infinite;
-  opacity:.62;
+    linear-gradient(180deg,rgba(255,255,255,.07),transparent 28%);
 }
+
 .title{
   position:relative;
   z-index:6;
   min-height:50px;
-  border-radius:12px;
-  background:rgba(130,0,8,.12) !important;
-  border:1px solid rgba(255,255,255,.10) !important;
-  font-size:29px !important;
+  border-radius:17px;
+  background:rgba(112,18,8,.12) !important;
+  border:1px solid rgba(255,255,255,.12) !important;
+  font-size:30px !important;
 }
-.title::before{display:none !important;}
+
 .title::after{
-  height:2px !important;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent) !important;
-  box-shadow:0 0 5px rgba(255,255,255,.18) !important;
+  height:3px !important;
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #ffb04a,
+      #f47c28,
+      #df3a25,
+      #c81920,
+      transparent
+    ) !important;
+  box-shadow:
+    0 0 5px rgba(255,176,74,.18),
+    0 0 7px rgba(200,25,32,.16) !important;
 }
+
 .tip{
   position:relative;
   z-index:6;
-  border-radius:12px;
-  background:rgba(120,0,8,.10) !important;
+  border-radius:15px;
+  background:rgba(112,18,8,.10) !important;
   border:1px solid rgba(255,255,255,.08) !important;
 }
+
 .tip::before{
-  width:3px !important;
-  background:linear-gradient(180deg,#fff,#efc5c7,#9d1318) !important;
-  box-shadow:none !important;
+  width:4px !important;
+  background:
+    linear-gradient(180deg,#ffb04a,#ef7b20,#d73522,#b4171a) !important;
+  box-shadow:0 0 6px rgba(216,52,34,.16) !important;
 }
+
 .tip .name{
   color:#fff !important;
-  -webkit-text-stroke:.35px rgba(70,0,6,.72);
-  text-shadow:0 1px 0 rgba(80,0,6,.75) !important;
+  -webkit-text-fill-color:#fff !important;
+  -webkit-text-stroke:.4px rgba(94,13,7,.72);
+  text-shadow:0 1px 0 rgba(94,13,7,.68) !important;
 }
-.tip .amount,.rank-icon{
-  background:rgba(255,255,255,.10) !important;
-  border:1px solid rgba(255,255,255,.13) !important;
+
+.tip .amount,
+.rank-icon{
+  background:rgba(255,255,255,.09) !important;
+  border:1px solid rgba(255,255,255,.12) !important;
   color:#fff !important;
-  -webkit-text-stroke:.30px rgba(70,0,6,.68);
-  text-shadow:0 1px 0 rgba(80,0,6,.70) !important;
+  -webkit-text-fill-color:#fff !important;
+  -webkit-text-stroke:.3px rgba(94,13,7,.68);
+  text-shadow:0 1px 0 rgba(94,13,7,.60) !important;
 }
+
 .tip.mvp{
-  background:rgba(110,0,7,.16) !important;
+  background:rgba(100,15,7,.15) !important;
   border:1px solid rgba(255,255,255,.11) !important;
 }
