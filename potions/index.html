@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Milestone Potions | Group 1</title>
+
+  <link
+    rel="stylesheet"
+    href="./style.css"
+  >
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       MILESTONE POTIONS
+       PANEL 1 / GROUP 1
+
+       IMPORTANT:
+       ALL POTIONS ARE HIDDEN BY DEFAULT.
+
+       THE SCRIPT WILL ONLY SHOW THE POTION
+       THAT HAS BEEN ACTIVATED.
+  ====================================================== -->
+
+  <main
+    id="potion-widget"
+    class="potion-widget"
+  >
+
+
+    <!-- ===================================================
+         MILESTONE RESULT
+
+         Esta tarjeta aparecerá encima de la poción
+         cuando se active un milestone.
+    ==================================================== -->
+
+    <section
+      id="milestone-result"
+      class="milestone-result"
+      aria-hidden="true"
+    >
+
+
+      <div
+        id="milestone-card"
+        class="milestone-card"
+      >
+
+
+        <!-- MILESTONE LABEL -->
+
+        <span
+          id="milestone-label"
+          class="milestone-label"
+        >
+          MILESTONE REACHED
+        </span>
+
+
+        <!-- POTION TYPE -->
+
+        <div
+          id="milestone-potion-name"
+          class="milestone-potion-name"
+        >
+          WHITE POTION
+        </div>
+
+
+        <!-- AMOUNT -->
+
+        <div
+          id="milestone-amount"
+          class="milestone-amount"
+        >
+          $100
+        </div>
+
+
+        <!-- ACTION -->
+
+        <div
+          id="milestone-action"
+          class="milestone-action"
+        >
+          MILESTONE ACTION
+        </div>
+
+
+        <!-- DECORATION -->
+
+        <div
+          class="milestone-decoration"
+          aria-hidden="true"
+        >
+
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </div>
+
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         POTION STAGE
+
+         Las tres pociones existen, pero estarán ocultas.
+         El JS mostrará solamente la seleccionada.
+    ==================================================== -->
+
+    <section
+      id="potion-stage"
+      class="potion-stage"
+    >
+
+
+      <!-- =================================================
+           WHITE POTION
+      ================================================== -->
+
+      <article
+        id="potion-white"
+        class="potion-container potion-white"
+        data-potion="white"
+        aria-hidden="true"
+      >
+
+
+        <!-- MAGIC GLOW -->
+
+        <div
+          class="potion-glow"
+          aria-hidden="true"
+        ></div>
+
+
+        <!-- MAGIC PARTICLES -->
+
+        <div
+          class="potion-local-particles"
+          aria-hidden="true"
+        >
+
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </div>
+
+
+        <!-- BOTTLE -->
+
+        <div class="potion-bottle">
+
+
+          <!-- CORK -->
+
+          <div class="potion-cork">
+
+            <div class="cork-top"></div>
+
+          </div>
+
+
+          <!-- NECK -->
+
+          <div class="potion-neck">
+
+            <div class="potion-neck-glass"></div>
+
+          </div>
+
+
+          <!-- BODY -->
+
+          <div class="potion-body">
+
+
+            <!-- GLASS -->
+
+            <div class="potion-glass"></div>
+
+
+            <!-- LIQUID -->
+
+            <div class="potion-liquid">
+
+              <div class="liquid-wave"></div>
+
+              <div class="liquid-shine"></div>
+
+              <span class="liquid-bubble bubble-1"></span>
+              <span class="liquid-bubble bubble-2"></span>
+              <span class="liquid-bubble bubble-3"></span>
+
+            </div>
+
+
+            <!-- BOTTLE SHINE -->
+
+            <div class="bottle-shine"></div>
+
+
+            <!-- LABEL -->
+
+            <div class="potion-label">
+
+              <span class="potion-symbol">
+                ✦
+              </span>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+
+        <!-- NAME -->
+
+        <div class="potion-name">
+
+          <span>
+            MILESTONE
+          </span>
+
+          <strong>
+            WHITE POTION
+          </strong>
+
+        </div>
+
+
+      </article>
+
+
+
+      <!-- =================================================
+           RED POTION
+      ================================================== -->
+
+      <article
+        id="potion-red"
+        class="potion-container potion-red"
+        data-potion="red"
+        aria-hidden="true"
+      >
+
+
+        <div
+          class="potion-glow"
+          aria-hidden="true"
+        ></div>
+
+
+        <div
+          class="potion-local-particles"
+          aria-hidden="true"
+        >
+
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </div>
+
+
+        <div class="potion-bottle">
+
+
+          <div class="potion-cork">
+
+            <div class="cork-top"></div>
+
+          </div>
+
+
+          <div class="potion-neck">
+
+            <div class="potion-neck-glass"></div>
+
+          </div>
+
+
+          <div class="potion-body">
+
+
+            <div class="potion-glass"></div>
+
+
+            <div class="potion-liquid">
+
+              <div class="liquid-wave"></div>
+
+              <div class="liquid-shine"></div>
+
+              <span class="liquid-bubble bubble-1"></span>
+              <span class="liquid-bubble bubble-2"></span>
+              <span class="liquid-bubble bubble-3"></span>
+
+            </div>
+
+
+            <div class="bottle-shine"></div>
+
+
+            <div class="potion-label">
+
+              <span class="potion-symbol">
+                ♥
+              </span>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+
+        <div class="potion-name">
+
+          <span>
+            MILESTONE
+          </span>
+
+          <strong>
+            RED POTION
+          </strong>
+
+        </div>
+
+
+      </article>
+
+
+
+      <!-- =================================================
+           GREEN POTION
+      ================================================== -->
+
+      <article
+        id="potion-green"
+        class="potion-container potion-green"
+        data-potion="green"
+        aria-hidden="true"
+      >
+
+
+        <div
+          class="potion-glow"
+          aria-hidden="true"
+        ></div>
+
+
+        <div
+          class="potion-local-particles"
+          aria-hidden="true"
+        >
+
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </div>
+
+
+        <div class="potion-bottle">
+
+
+          <div class="potion-cork">
+
+            <div class="cork-top"></div>
+
+          </div>
+
+
+          <div class="potion-neck">
+
+            <div class="potion-neck-glass"></div>
+
+          </div>
+
+
+          <div class="potion-body">
+
+
+            <div class="potion-glass"></div>
+
+
+            <div class="potion-liquid">
+
+              <div class="liquid-wave"></div>
+
+              <div class="liquid-shine"></div>
+
+              <span class="liquid-bubble bubble-1"></span>
+              <span class="liquid-bubble bubble-2"></span>
+              <span class="liquid-bubble bubble-3"></span>
+
+            </div>
+
+
+            <div class="bottle-shine"></div>
+
+
+            <div class="potion-label">
+
+              <span class="potion-symbol">
+                ♣
+              </span>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+
+        <div class="potion-name">
+
+          <span>
+            MILESTONE
+          </span>
+
+          <strong>
+            GREEN POTION
+          </strong>
+
+        </div>
+
+
+      </article>
+
+
+    </section>
+
+
+
+    <!-- ===================================================
+         FULL SCREEN MAGIC PARTICLES
+
+         Se usarán únicamente durante la activación.
+    ==================================================== -->
+
+    <div
+      id="magic-particles"
+      class="magic-particles"
+      aria-hidden="true"
+    ></div>
+
+
+
+    <!-- ===================================================
+         CONNECTION
+    ==================================================== -->
+
+    <div
+      id="connection-indicator"
+      class="connection-indicator"
+    >
+
+      <span
+        id="connection-dot"
+        class="connection-dot"
+      ></span>
+
+      <span
+        id="connection-status"
+        class="connection-status"
+      >
+        OFFLINE
+      </span>
+
+    </div>
+
+
+  </main>
+
+
+
+  <!-- =====================================================
+       AUDIO PLACEHOLDERS
+  ====================================================== -->
+
+  <audio
+    id="potionAppearSound"
+    preload="auto"
+  ></audio>
+
+  <audio
+    id="milestoneSound"
+    preload="auto"
+  ></audio>
+
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script src="./script.js"></script>
+
+
+</body>
+
+</html>

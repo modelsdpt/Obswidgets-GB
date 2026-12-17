@@ -163,6 +163,11 @@ function initStreamPanel(panel) {
     groupId
   );
 
+  bindPotionControls(
+  panel,
+  groupId
+);
+
   bindChestControls(
   panel,
   groupId
@@ -2695,6 +2700,403 @@ function updateChestPanelStatus(
 
 }
 
+
+
+// ======================================================
+// CHRISTMAS POTIONS
+// PANEL 1 / GROUP 1
+// ======================================================
+
+function bindPotionControls(
+  panel,
+  groupId
+) {
+
+  /*
+    Las pociones pertenecen únicamente
+    al Panel 1 / Group 1.
+  */
+
+  if (
+    groupId !== "group1"
+  ) {
+
+    return;
+
+  }
+
+
+  const actionInput =
+    getRole(
+      panel,
+      "potion-action"
+    );
+
+
+  const potionButtons =
+    panel.querySelectorAll(
+      '[data-action="potion-trigger"]'
+    );
+
+
+  const resetButton =
+    getAction(
+      panel,
+      "potion-reset"
+    );
+
+
+  // ====================================================
+  // POTION BUTTONS
+  // ====================================================
+
+  potionButtons.forEach(
+    (button) => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          const potion =
+            String(
+              button.dataset.potion ||
+              ""
+            )
+              .trim()
+              .toLowerCase();
+
+
+          triggerPotionFromPanel(
+            panel,
+            groupId,
+            potion
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+  // ====================================================
+  // RESET
+  // ====================================================
+
+  resetButton?.addEventListener(
+    "click",
+    () => {
+
+      resetPotionFromPanel(
+        panel,
+        groupId
+      );
+
+    }
+  );
+
+
+  // ====================================================
+  // ENTER
+  // ====================================================
+
+  actionInput?.addEventListener(
+    "keydown",
+    (event) => {
+
+      /*
+        No activamos ninguna poción
+        automáticamente con Enter.
+
+        Solo evitamos comportamientos
+        inesperados.
+      */
+
+      if (
+        event.key === "Enter"
+      ) {
+
+        event.preventDefault();
+
+      }
+
+    }
+  );
+
+}
+
+
+// ======================================================
+// TRIGGER POTION
+// ======================================================
+
+function triggerPotionFromPanel(
+  panel,
+  groupId,
+  potion
+) {
+
+  if (
+    groupId !== "group1"
+  ) {
+
+    return;
+
+  }
+
+
+  const validPotions = [
+
+    "white",
+    "red",
+    "green"
+
+  ];
+
+
+  if (
+    !validPotions.includes(
+      potion
+    )
+  ) {
+
+    console.error(
+      "[POTIONS PANEL] Invalid potion:",
+      potion
+    );
+
+    return;
+
+  }
+
+
+  const actionInput =
+    getRole(
+      panel,
+      "potion-action"
+    );
+
+
+  if (!actionInput) {
+
+    console.error(
+      "[POTIONS PANEL] Action input not found."
+    );
+
+    return;
+
+  }
+
+
+  const action =
+    actionInput.value.trim();
+
+
+  if (!action) {
+
+    alert(
+      "Escribe primero la acción que quieres mostrar."
+    );
+
+
+    actionInput.focus();
+
+
+    return;
+
+  }
+
+
+  // ====================================================
+  // SEND TO WIDGET
+  // ====================================================
+
+  sendToServer(
+    groupId,
+    "potionTrigger",
+    {
+
+      potion,
+
+      action
+
+    }
+  );
+
+
+  // ====================================================
+  // PANEL STATUS
+  // ====================================================
+
+  updatePotionPanelStatus(
+    panel,
+    potion,
+    action
+  );
+
+
+  console.log(
+    `[POTIONS PANEL] ${potion} → ${action}`
+  );
+
+
+  /*
+    IMPORTANTE:
+
+    Dejamos el texto escrito.
+
+    Así puedes disparar otra poción
+    con la misma acción si quieres.
+
+    Si prefieres que se borre
+    automáticamente después,
+    podemos cambiarlo luego.
+  */
+
+}
+
+
+// ======================================================
+// RESET POTION
+// ======================================================
+
+function resetPotionFromPanel(
+  panel,
+  groupId
+) {
+
+  if (
+    groupId !== "group1"
+  ) {
+
+    return;
+
+  }
+
+
+  sendToServer(
+    groupId,
+    "potionReset"
+  );
+
+
+  const status =
+    getRole(
+      panel,
+      "potion-status"
+    );
+
+
+  if (status) {
+
+    status.textContent =
+      "Potions reset.";
+
+
+    status.classList.remove(
+      "white",
+      "red",
+      "green"
+    );
+
+
+    status.classList.add(
+      "show"
+    );
+
+
+    setTimeout(
+      () => {
+
+        status.classList.remove(
+          "show"
+        );
+
+      },
+      2500
+    );
+
+  }
+
+
+  console.log(
+    "[POTIONS PANEL] Reset"
+  );
+
+}
+
+
+// ======================================================
+// UPDATE POTION PANEL STATUS
+// ======================================================
+
+function updatePotionPanelStatus(
+  panel,
+  potion,
+  action
+) {
+
+  const status =
+    getRole(
+      panel,
+      "potion-status"
+    );
+
+
+  if (!status) {
+
+    return;
+
+  }
+
+
+  const labels = {
+
+    white:
+      "WHITE POTION",
+
+    red:
+      "RED POTION",
+
+    green:
+      "GREEN POTION"
+
+  };
+
+
+  status.classList.remove(
+    "white",
+    "red",
+    "green"
+  );
+
+
+  status.classList.add(
+    potion
+  );
+
+
+  status.textContent =
+    `${labels[potion]} → ${action}`;
+
+
+  status.classList.add(
+    "show"
+  );
+
+
+  setTimeout(
+    () => {
+
+      status.classList.remove(
+        "show"
+      );
+
+    },
+    4000
+  );
+
+}
 
 
 // ======================================================

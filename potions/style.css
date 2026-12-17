@@ -1,0 +1,1712 @@
+/* =========================================================
+   CHRISTMAS MILESTONE POTIONS
+   PANEL 1 / GROUP 1
+   style.css
+   ========================================================= */
+
+
+/* =========================================================
+   1. VARIABLES
+   ========================================================= */
+
+:root {
+
+  /* WHITE */
+  --white-main: #f7f7f2;
+  --white-soft: #ffffff;
+  --white-dark: #a9b0ba;
+  --white-glow: rgba(255, 255, 255, 0.9);
+
+  /* RED */
+  --red-main: #d92f3a;
+  --red-soft: #ff5b64;
+  --red-dark: #7d1119;
+  --red-glow: rgba(220, 45, 55, 0.9);
+
+  /* GREEN */
+  --green-main: #2fc76d;
+  --green-soft: #62e69a;
+  --green-dark: #126238;
+  --green-glow: rgba(47, 199, 109, 0.9);
+
+  /* CHRISTMAS GOLD */
+  --gold: #f3bf4a;
+  --gold-soft: #ffe28a;
+  --gold-dark: #9b6600;
+
+  /* DARK */
+  --dark: #0f1116;
+  --dark-soft: #1a1d24;
+
+}
+
+
+/* =========================================================
+   2. RESET
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  background: transparent;
+}
+
+body {
+  font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   3. MAIN WIDGET
+   ========================================================= */
+
+.potion-widget {
+  position: relative;
+
+  width: 100vw;
+  height: 100vh;
+
+  overflow: hidden;
+
+  background: transparent;
+}
+
+
+/* =========================================================
+   4. POTION STAGE
+   ========================================================= */
+
+.potion-stage {
+  position: absolute;
+
+  left: 50%;
+  bottom: 45px;
+
+  width:
+    min(
+      500px,
+      92vw
+    );
+
+  height: 390px;
+
+  transform:
+    translateX(-50%);
+
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   5. POTION CONTAINER
+   HIDDEN BY DEFAULT
+   ========================================================= */
+
+.potion-container {
+  --potion-main: var(--white-main);
+  --potion-soft: var(--white-soft);
+  --potion-dark: var(--white-dark);
+  --potion-glow: var(--white-glow);
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 0;
+
+  width: 280px;
+
+  transform:
+    translateX(-50%)
+    translateY(30px)
+    scale(0.75);
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s ease,
+    visibility 0.3s ease;
+}
+
+
+/* =========================================================
+   6. ACTIVE / VISIBLE
+   ========================================================= */
+
+.potion-container.is-visible {
+  opacity: 1;
+
+  visibility: visible;
+
+  transform:
+    translateX(-50%)
+    translateY(0)
+    scale(1);
+}
+
+
+/* =========================================================
+   7. POTION COLORS
+   ========================================================= */
+
+.potion-white {
+  --potion-main: var(--white-main);
+  --potion-soft: var(--white-soft);
+  --potion-dark: var(--white-dark);
+  --potion-glow: var(--white-glow);
+}
+
+.potion-red {
+  --potion-main: var(--red-main);
+  --potion-soft: var(--red-soft);
+  --potion-dark: var(--red-dark);
+  --potion-glow: var(--red-glow);
+}
+
+.potion-green {
+  --potion-main: var(--green-main);
+  --potion-soft: var(--green-soft);
+  --potion-dark: var(--green-dark);
+  --potion-glow: var(--green-glow);
+}
+
+
+/* =========================================================
+   8. POTION GLOW
+   ========================================================= */
+
+.potion-glow {
+  position: absolute;
+
+  left: 50%;
+  bottom: 40px;
+
+  width: 250px;
+  height: 250px;
+
+  transform:
+    translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      var(--potion-glow) 0%,
+      rgba(255,255,255,0.08) 35%,
+      transparent 70%
+    );
+
+  opacity: 0.35;
+
+  filter:
+    blur(25px);
+
+  animation:
+    potionGlow
+    1.8s
+    ease-in-out
+    infinite;
+
+  pointer-events: none;
+}
+
+
+@keyframes potionGlow {
+
+  0%,
+  100% {
+    opacity: 0.25;
+
+    transform:
+      translateX(-50%)
+      scale(1);
+  }
+
+  50% {
+    opacity: 0.55;
+
+    transform:
+      translateX(-50%)
+      scale(1.08);
+  }
+
+}
+
+
+/* =========================================================
+   9. POTION BOTTLE
+   ========================================================= */
+
+.potion-bottle {
+  position: relative;
+
+  width: 180px;
+  height: 270px;
+
+  margin:
+    0
+    auto;
+
+  filter:
+    drop-shadow(
+      0
+      18px
+      14px
+      rgba(0,0,0,0.4)
+    );
+}
+
+
+/* =========================================================
+   10. CORK
+   ========================================================= */
+
+.potion-cork {
+  position: absolute;
+
+  left: 50%;
+  top: 0;
+
+  width: 62px;
+  height: 45px;
+
+  transform:
+    translateX(-50%);
+
+  z-index: 20;
+
+  border:
+    3px
+    solid
+    #7c4d18;
+
+  border-radius:
+    9px
+    9px
+    5px
+    5px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #d8a453,
+      #a86d28
+    );
+
+  box-shadow:
+    inset 0 5px 5px rgba(255,255,255,0.12),
+    inset 0 -6px 7px rgba(0,0,0,0.15);
+}
+
+
+.cork-top {
+  position: absolute;
+
+  left: 50%;
+  top: -8px;
+
+  width: 68px;
+  height: 18px;
+
+  transform:
+    translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    #d49b46;
+
+  border:
+    3px
+    solid
+    #7c4d18;
+}
+
+
+/* =========================================================
+   11. POTION NECK
+   ========================================================= */
+
+.potion-neck {
+  position: absolute;
+
+  left: 50%;
+  top: 33px;
+
+  width: 68px;
+  height: 75px;
+
+  transform:
+    translateX(-50%);
+
+  z-index: 10;
+}
+
+
+.potion-neck-glass {
+  width: 100%;
+  height: 100%;
+
+  border:
+    4px
+    solid
+    rgba(225,235,245,0.75);
+
+  border-radius:
+    5px
+    5px
+    12px
+    12px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.18),
+      rgba(255,255,255,0.03),
+      rgba(255,255,255,0.14)
+    );
+
+  box-shadow:
+    inset 0 0 10px rgba(255,255,255,0.12),
+    0 0 8px rgba(255,255,255,0.1);
+}
+
+
+/* =========================================================
+   12. POTION BODY
+   ========================================================= */
+
+.potion-body {
+  position: absolute;
+
+  left: 50%;
+  bottom: 0;
+
+  width: 180px;
+  height: 190px;
+
+  transform:
+    translateX(-50%);
+
+  overflow: hidden;
+
+  border:
+    5px
+    solid
+    rgba(220,230,240,0.78);
+
+  border-radius:
+    60px
+    60px
+    75px
+    75px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.15),
+      rgba(255,255,255,0.03)
+    );
+
+  box-shadow:
+    inset 10px 0 20px rgba(255,255,255,0.08),
+    inset -12px 0 20px rgba(0,0,0,0.08),
+    0 0 18px var(--potion-glow);
+}
+
+
+/* =========================================================
+   13. GLASS
+   ========================================================= */
+
+.potion-glass {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 5;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255,255,255,0.18),
+      transparent 25%,
+      transparent 68%,
+      rgba(255,255,255,0.06)
+    );
+}
+
+
+/* =========================================================
+   14. LIQUID
+   ========================================================= */
+
+.potion-liquid {
+  position: absolute;
+
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+
+  height: 75%;
+
+  overflow: hidden;
+
+  border-radius:
+    50px
+    50px
+    67px
+    67px;
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--potion-soft),
+      var(--potion-main) 45%,
+      var(--potion-dark)
+    );
+
+  box-shadow:
+    inset 0 12px 20px rgba(255,255,255,0.14),
+    inset 0 -20px 25px rgba(0,0,0,0.2),
+    0 0 20px var(--potion-glow);
+}
+
+
+/* =========================================================
+   15. LIQUID WAVE
+   ========================================================= */
+
+.liquid-wave {
+  position: absolute;
+
+  left: -20%;
+  top: -12px;
+
+  width: 140%;
+  height: 30px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255,255,255,0.28);
+
+  animation:
+    liquidWave
+    2s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes liquidWave {
+
+  0%,
+  100% {
+    transform:
+      translateX(-3%)
+      rotate(-1deg);
+  }
+
+  50% {
+    transform:
+      translateX(3%)
+      rotate(1deg);
+  }
+
+}
+
+
+/* =========================================================
+   16. LIQUID SHINE
+   ========================================================= */
+
+.liquid-shine {
+  position: absolute;
+
+  left: 18px;
+  top: 28px;
+
+  width: 15px;
+  height: 78px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255,255,255,0.25);
+
+  filter:
+    blur(2px);
+}
+
+
+/* =========================================================
+   17. BUBBLES
+   ========================================================= */
+
+.liquid-bubble {
+  position: absolute;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255,255,255,0.45);
+
+  box-shadow:
+    0 0 5px rgba(255,255,255,0.35);
+
+  animation:
+    bubbleRise
+    2.8s
+    ease-in
+    infinite;
+}
+
+
+.bubble-1 {
+  width: 10px;
+  height: 10px;
+
+  left: 40px;
+  bottom: 20px;
+}
+
+
+.bubble-2 {
+  width: 7px;
+  height: 7px;
+
+  left: 85px;
+  bottom: 10px;
+
+  animation-delay:
+    0.7s;
+}
+
+
+.bubble-3 {
+  width: 13px;
+  height: 13px;
+
+  right: 30px;
+  bottom: 35px;
+
+  animation-delay:
+    1.3s;
+}
+
+
+@keyframes bubbleRise {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(0)
+      scale(0.7);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translateY(-100px)
+      scale(1.1);
+  }
+
+}
+
+
+/* =========================================================
+   18. BOTTLE SHINE
+   ========================================================= */
+
+.bottle-shine {
+  position: absolute;
+
+  z-index: 10;
+
+  left: 24px;
+  top: 28px;
+
+  width: 20px;
+  height: 95px;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.55),
+      rgba(255,255,255,0.04)
+    );
+
+  opacity: 0.55;
+
+  transform:
+    rotate(7deg);
+
+  filter:
+    blur(1px);
+}
+
+
+/* =========================================================
+   19. LABEL
+   ========================================================= */
+
+.potion-label {
+  position: absolute;
+
+  z-index: 12;
+
+  left: 50%;
+  top: 75px;
+
+  width: 76px;
+  height: 76px;
+
+  transform:
+    translateX(-50%);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border:
+    3px
+    solid
+    var(--gold);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(20,20,20,0.55),
+      rgba(5,5,5,0.72)
+    );
+
+  box-shadow:
+    0 0 12px rgba(243,191,74,0.35),
+    inset 0 0 12px rgba(255,255,255,0.05);
+}
+
+
+.potion-symbol {
+  color:
+    var(--potion-soft);
+
+  font-size: 34px;
+
+  font-weight: 900;
+
+  text-shadow:
+    0 0 10px
+    var(--potion-glow);
+}
+
+
+/* =========================================================
+   20. CHRISTMAS DECORATION ON BOTTLE
+   ========================================================= */
+
+.potion-label::before {
+  content: "✦";
+
+  position: absolute;
+
+  top: -20px;
+  left: -18px;
+
+  color:
+    var(--gold-soft);
+
+  font-size: 15px;
+
+  text-shadow:
+    0 0 7px
+    var(--gold);
+}
+
+
+.potion-label::after {
+  content: "✦";
+
+  position: absolute;
+
+  right: -18px;
+  bottom: -14px;
+
+  color:
+    var(--gold-soft);
+
+  font-size: 12px;
+
+  text-shadow:
+    0 0 7px
+    var(--gold);
+}
+
+
+/* =========================================================
+   21. POTION NAME
+   ========================================================= */
+
+.potion-name {
+  position: relative;
+
+  z-index: 15;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 3px;
+
+  margin-top: 7px;
+
+  text-align: center;
+}
+
+
+.potion-name span {
+  color:
+    #9299a4;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.18em;
+}
+
+
+.potion-name strong {
+  color:
+    var(--potion-soft);
+
+  font-size: 18px;
+
+  font-weight: 900;
+
+  text-shadow:
+    0 0 10px
+    var(--potion-glow);
+}
+
+
+/* =========================================================
+   22. LOCAL CHRISTMAS PARTICLES
+   ========================================================= */
+
+.potion-local-particles {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+
+.potion-local-particles span {
+  position: absolute;
+
+  color:
+    var(--gold-soft);
+
+  font-size: 18px;
+
+  text-shadow:
+    0 0 8px
+    var(--gold-glow);
+
+  animation:
+    localStarFloat
+    2s
+    ease-in-out
+    infinite;
+}
+
+
+.potion-local-particles span::before {
+  content: "✦";
+}
+
+
+.potion-local-particles span:nth-child(1) {
+  left: 20px;
+  top: 70px;
+}
+
+
+.potion-local-particles span:nth-child(2) {
+  right: 18px;
+  top: 95px;
+
+  animation-delay:
+    0.5s;
+}
+
+
+.potion-local-particles span:nth-child(3) {
+  left: 35px;
+  bottom: 65px;
+
+  animation-delay:
+    1s;
+}
+
+
+.potion-local-particles span:nth-child(4) {
+  right: 30px;
+  bottom: 55px;
+
+  animation-delay:
+    1.5s;
+}
+
+
+@keyframes localStarFloat {
+
+  0%,
+  100% {
+    opacity: 0.35;
+
+    transform:
+      translateY(0)
+      scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform:
+      translateY(-8px)
+      scale(1.1);
+  }
+
+}
+
+
+/* =========================================================
+   23. APPEAR ANIMATION
+   ========================================================= */
+
+.potion-container.is-visible
+.potion-bottle {
+  animation:
+    potionAppear
+    0.65s
+    cubic-bezier(
+      0.17,
+      0.89,
+      0.32,
+      1.35
+    );
+}
+
+
+@keyframes potionAppear {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(50px)
+      scale(0.6)
+      rotate(-8deg);
+  }
+
+  70% {
+    opacity: 1;
+
+    transform:
+      translateY(-8px)
+      scale(1.06)
+      rotate(2deg);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1)
+      rotate(0);
+  }
+
+}
+
+
+/* =========================================================
+   24. ACTIVE MILESTONE PULSE
+   ========================================================= */
+
+.potion-container.is-active
+.potion-bottle {
+  animation:
+    potionPulse
+    1.1s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes potionPulse {
+
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translateY(-5px)
+      scale(1.025);
+  }
+
+}
+
+
+/* =========================================================
+   25. DISAPPEAR
+   ========================================================= */
+
+.potion-container.is-hiding {
+  animation:
+    potionHide
+    0.55s
+    ease
+    forwards;
+}
+
+
+@keyframes potionHide {
+
+  from {
+    opacity: 1;
+
+    transform:
+      translateX(-50%)
+      translateY(0)
+      scale(1);
+  }
+
+  to {
+    opacity: 0;
+
+    transform:
+      translateX(-50%)
+      translateY(-30px)
+      scale(0.8);
+  }
+
+}
+
+
+/* =========================================================
+   26. MILESTONE RESULT
+   ========================================================= */
+
+.milestone-result {
+  position: absolute;
+
+  z-index: 100;
+
+  left: 50%;
+  bottom: 465px;
+
+  width:
+    min(
+      900px,
+      92vw
+    );
+
+  transform:
+    translateX(-50%)
+    translateY(25px);
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s ease,
+    visibility 0.3s ease;
+}
+
+
+.milestone-result.is-visible {
+  opacity: 1;
+
+  visibility: visible;
+
+  transform:
+    translateX(-50%)
+    translateY(0);
+}
+
+
+/* =========================================================
+   27. MILESTONE CARD
+   ========================================================= */
+
+.milestone-card {
+  --milestone-main: var(--white-main);
+  --milestone-soft: var(--white-soft);
+  --milestone-glow: var(--white-glow);
+
+  position: relative;
+
+  width: 100%;
+
+  min-height: 170px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  padding:
+    20px
+    45px
+    24px;
+
+  border:
+    2px
+    solid
+    var(--milestone-main);
+
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(20,22,28,0.97),
+      rgba(6,7,10,0.98)
+    );
+
+  box-shadow:
+    0 0 15px
+    var(--milestone-glow),
+
+    0 0 42px
+    var(--milestone-glow),
+
+    0 20px 50px
+    rgba(0,0,0,0.45);
+
+  text-align: center;
+}
+
+
+/* =========================================================
+   28. MILESTONE COLORS
+   ========================================================= */
+
+.milestone-card.milestone-white {
+  --milestone-main: var(--white-main);
+  --milestone-soft: var(--white-soft);
+  --milestone-glow: var(--white-glow);
+}
+
+
+.milestone-card.milestone-red {
+  --milestone-main: var(--red-main);
+  --milestone-soft: var(--red-soft);
+  --milestone-glow: var(--red-glow);
+}
+
+
+.milestone-card.milestone-green {
+  --milestone-main: var(--green-main);
+  --milestone-soft: var(--green-soft);
+  --milestone-glow: var(--green-glow);
+}
+
+
+/* =========================================================
+   29. MILESTONE CARD LIGHT
+   ========================================================= */
+
+.milestone-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  top: -160px;
+
+  width: 500px;
+  height: 280px;
+
+  transform:
+    translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    var(--milestone-main);
+
+  opacity: 0.18;
+
+  filter:
+    blur(70px);
+}
+
+
+/* =========================================================
+   30. MILESTONE REVEAL
+   ========================================================= */
+
+.milestone-result.is-visible
+.milestone-card {
+  animation:
+    milestoneReveal
+    0.55s
+    cubic-bezier(
+      0.17,
+      0.89,
+      0.32,
+      1.35
+    );
+}
+
+
+@keyframes milestoneReveal {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      scale(0.7)
+      translateY(25px);
+  }
+
+  70% {
+    opacity: 1;
+
+    transform:
+      scale(1.05)
+      translateY(-4px);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform:
+      scale(1)
+      translateY(0);
+  }
+
+}
+
+
+/* =========================================================
+   31. MILESTONE LABEL
+   ========================================================= */
+
+.milestone-label {
+  position: relative;
+
+  z-index: 2;
+
+  color:
+    var(--gold-soft);
+
+  font-size: 10px;
+
+  font-weight: 900;
+
+  letter-spacing: 0.25em;
+
+  text-indent: 0.25em;
+
+  text-shadow:
+    0 0 8px
+    var(--gold);
+}
+
+
+/* =========================================================
+   32. POTION NAME RESULT
+   ========================================================= */
+
+.milestone-potion-name {
+  position: relative;
+
+  z-index: 2;
+
+  margin-top: 5px;
+
+  color:
+    var(--milestone-soft);
+
+  font-size: 15px;
+
+  font-weight: 900;
+
+  letter-spacing: 0.22em;
+
+  text-shadow:
+    0 0 10px
+    var(--milestone-glow);
+}
+
+
+/* =========================================================
+   33. AMOUNT
+   ========================================================= */
+
+.milestone-amount {
+  position: relative;
+
+  z-index: 2;
+
+  margin:
+    5px
+    0;
+
+  color:
+    var(--gold-soft);
+
+  font-size: 20px;
+
+  font-weight: 900;
+
+  text-shadow:
+    0 0 9px
+    var(--gold-glow);
+}
+
+
+/* =========================================================
+   34. ACTION
+   ========================================================= */
+
+.milestone-action {
+  position: relative;
+
+  z-index: 2;
+
+  max-width: 760px;
+
+  color:
+    #ffffff;
+
+  font-size:
+    clamp(
+      27px,
+      4vw,
+      48px
+    );
+
+  font-weight: 900;
+
+  line-height: 1.08;
+
+  text-align: center;
+
+  text-transform: uppercase;
+
+  text-wrap: balance;
+
+  text-shadow:
+    0 3px 8px rgba(0,0,0,0.8),
+    0 0 15px var(--milestone-glow);
+}
+
+
+/* =========================================================
+   35. DECORATION
+   ========================================================= */
+
+.milestone-decoration {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-top: 12px;
+}
+
+
+.milestone-decoration span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background:
+    var(--gold);
+
+  box-shadow:
+    0 0 8px
+    var(--gold-glow);
+}
+
+
+.milestone-decoration span:nth-child(2) {
+  width: 10px;
+  height: 10px;
+}
+
+
+/* =========================================================
+   36. FULL SCREEN MAGIC PARTICLES
+   ========================================================= */
+
+.magic-particles {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 90;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+
+.magic-particle {
+  position: absolute;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background:
+    var(--particle-color, #ffffff);
+
+  box-shadow:
+    0 0 10px
+    var(--particle-color, #ffffff);
+
+  animation:
+    magicParticleFly
+    1.5s
+    ease-out
+    forwards;
+}
+
+
+@keyframes magicParticleFly {
+
+  0% {
+    opacity: 1;
+
+    transform:
+      translate(0,0)
+      scale(1);
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate(
+        var(--x),
+        var(--y)
+      )
+      rotate(
+        var(--rotate)
+      )
+      scale(0);
+  }
+
+}
+
+
+/* =========================================================
+   37. SNOW PARTICLES FOR WHITE
+   ========================================================= */
+
+.magic-particle.snow {
+  border-radius: 1px;
+
+  background:
+    #ffffff;
+
+  box-shadow:
+    0 0 12px
+    rgba(255,255,255,0.95);
+}
+
+
+/* =========================================================
+   38. CONNECTION
+   ========================================================= */
+
+.connection-indicator {
+  position: fixed;
+
+  right: 14px;
+  bottom: 10px;
+
+  z-index: 200;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  opacity: 0.4;
+}
+
+
+.connection-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background:
+    #777;
+}
+
+
+.connection-status {
+  color:
+    #9299a4;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+}
+
+
+/* =========================================================
+   39. ONLINE
+   ========================================================= */
+
+.potion-widget.is-online
+.connection-dot {
+  background:
+    #35d677;
+
+  box-shadow:
+    0 0 7px
+    rgba(53,214,119,0.8);
+}
+
+
+.potion-widget.is-online
+.connection-status {
+  color:
+    #5bea91;
+}
+
+
+/* =========================================================
+   40. RESPONSIVE
+   ========================================================= */
+
+@media (
+  max-width: 700px
+) {
+
+  .potion-stage {
+    height: 330px;
+  }
+
+
+  .potion-container {
+    width: 220px;
+  }
+
+
+  .potion-bottle {
+    width: 150px;
+    height: 230px;
+  }
+
+
+  .potion-body {
+    width: 150px;
+    height: 160px;
+  }
+
+
+  .potion-neck {
+    width: 58px;
+    height: 65px;
+  }
+
+
+  .potion-cork {
+    width: 55px;
+  }
+
+
+  .potion-label {
+    width: 65px;
+    height: 65px;
+  }
+
+
+  .potion-symbol {
+    font-size: 28px;
+  }
+
+
+  .milestone-result {
+    bottom: 395px;
+  }
+
+
+  .milestone-card {
+    min-height: 140px;
+
+    padding:
+      17px
+      25px;
+  }
+
+
+  .milestone-action {
+    font-size:
+      clamp(
+        21px,
+        6vw,
+        34px
+      );
+  }
+
+}
+
+
+/* =========================================================
+   41. SMALL
+   ========================================================= */
+
+@media (
+  max-width: 430px
+) {
+
+  .potion-stage {
+    height: 280px;
+  }
+
+
+  .potion-container {
+    width: 180px;
+  }
+
+
+  .potion-bottle {
+    transform:
+      scale(0.82);
+
+    transform-origin:
+      center bottom;
+  }
+
+
+  .potion-name {
+    margin-top: -8px;
+  }
+
+
+  .milestone-result {
+    bottom: 320px;
+  }
+
+
+  .milestone-card {
+    min-height: 115px;
+
+    padding:
+      14px
+      16px;
+  }
+
+
+  .milestone-action {
+    font-size:
+      clamp(
+        18px,
+        7vw,
+        28px
+      );
+  }
+
+}
+
+
+/* =========================================================
+   42. REDUCED MOTION
+   ========================================================= */
+
+@media (
+  prefers-reduced-motion: reduce
+) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration:
+      0.01ms !important;
+
+    animation-iteration-count:
+      1 !important;
+
+    transition-duration:
+      0.01ms !important;
+  }
+
+}

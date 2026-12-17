@@ -858,6 +858,188 @@
 </section>
 
             </section>
+
+
+<!-- ================= CHRISTMAS POTIONS ================= -->
+
+<section class="card potion-control-card">
+
+  <div class="card-header">
+
+    <div>
+
+      <span class="card-label">
+        MILESTONES
+      </span>
+
+      <h2>
+        Christmas Potions
+      </h2>
+
+      <p>
+        Escribe la acción y selecciona la poción que quieres activar.
+      </p>
+
+    </div>
+
+    <div class="card-icon">
+      ✦
+    </div>
+
+  </div>
+
+
+  <div class="card-body">
+
+
+    <!-- =============================================
+         ACTION
+    ============================================== -->
+
+    <div class="form-group potion-action-group">
+
+      <label>
+        Action
+      </label>
+
+      <input
+        type="text"
+        data-role="potion-action"
+        placeholder="Ej: Besos para todos"
+        autocomplete="off"
+      >
+
+      <span class="input-help">
+        Este texto aparecerá en OBS cuando actives una poción.
+      </span>
+
+    </div>
+
+
+    <!-- =============================================
+         POTIONS
+    ============================================== -->
+
+    <div class="potion-control-grid">
+
+
+      <!-- WHITE -->
+
+      <button
+        type="button"
+        class="potion-control-button potion-white-button"
+        data-action="potion-trigger"
+        data-potion="white"
+      >
+
+        <span class="potion-button-icon">
+          ✦
+        </span>
+
+        <span class="potion-button-info">
+
+          <strong>
+            White
+          </strong>
+
+          <small>
+            Open Potion
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <!-- RED -->
+
+      <button
+        type="button"
+        class="potion-control-button potion-red-button"
+        data-action="potion-trigger"
+        data-potion="red"
+      >
+
+        <span class="potion-button-icon">
+          ♥
+        </span>
+
+        <span class="potion-button-info">
+
+          <strong>
+            Red
+          </strong>
+
+          <small>
+            Open Potion
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <!-- GREEN -->
+
+      <button
+        type="button"
+        class="potion-control-button potion-green-button"
+        data-action="potion-trigger"
+        data-potion="green"
+      >
+
+        <span class="potion-button-icon">
+          ♣
+        </span>
+
+        <span class="potion-button-info">
+
+          <strong>
+            Green
+          </strong>
+
+          <small>
+            Open Potion
+          </small>
+
+        </span>
+
+      </button>
+
+
+    </div>
+
+
+    <!-- =============================================
+         STATUS
+    ============================================== -->
+
+    <div
+      class="potion-panel-status"
+      data-role="potion-status"
+    >
+      Write an action and select a potion.
+    </div>
+
+
+    <!-- =============================================
+         RESET
+    ============================================== -->
+
+    <button
+      type="button"
+      class="btn btn-secondary full-width"
+      data-action="potion-reset"
+    >
+      Reset Potions
+    </button>
+
+
+  </div>
+
+</section>
+
+
 <!-- ================= REWARD CHESTS ================= -->
 
 <section class="card chest-control-card">
