@@ -1,11 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@600;700;800;900&display=swap');
 /* =========================================================
-   ORANGE -> CHRISTMAS RED
-   - Warm orange fading into true Christmas red
-   - White text
-   - Soft warm outline/glow, not yellow-dominant
-   - Cleaner holiday look
-   - GOAL remains centered and readable
+   SANTA RED & WHITE — TRANSPARENT CHRISTMAS THEME
+   Reference look:
+   - Fully transparent background
+   - Thick white lettering
+   - Christmas-red outline/extrusion
+   - Small festive gold sparkles above title
+   - GOAL fill uses evergreen Christmas green for contrast
 ========================================================= */
 
 /* ==========================================
@@ -585,54 +586,59 @@ body{
 }
 
 
-/* ===== ORANGE TO CHRISTMAS RED FINAL OVERRIDES ===== */
+/* ===== SANTA RED & WHITE FINAL OVERRIDES ===== */
 :root{
-  --ocr-orange:#f28a22;
-  --ocr-orange2:#e56d18;
-  --ocr-red:#d92b24;
-  --ocr-xmas-red:#c81920;
-  --ocr-red-deep:#9f1117;
-  --ocr-warm:#ffb04a;
-  --ocr-white:#ffffff;
-  --ocr-deep:#681208;
+  --srw-white:#ffffff;
+  --srw-red:#d32828;
+  --srw-red-dark:#8f1515;
+  --srw-red-deep:#641010;
+  --srw-green:#0f6b3f;
+  --srw-green-dark:#07452a;
+  --srw-green-deep:#04321f;
+  --srw-gold:#ffd76b;
+  --srw-gold-2:#ffefaa;
 }
 
-@keyframes ocrGlow{
-  0%,100%{
-    box-shadow:
-      0 10px 24px rgba(110,24,8,.20),
-      0 0 8px rgba(255,176,74,.10),
-      0 0 10px rgba(200,25,32,.10),
-      inset 0 1px 0 rgba(255,255,255,.10);
-  }
-  50%{
-    box-shadow:
-      0 12px 28px rgba(110,24,8,.26),
-      0 0 13px rgba(255,176,74,.16),
-      0 0 18px rgba(200,25,32,.16),
-      inset 0 1px 0 rgba(255,255,255,.14);
-  }
-}
-
-@keyframes ocrSheen{
-  0%{background-position:-140% 0,0 0}
-  50%{background-position:140% 0,0 0}
-  100%{background-position:-140% 0,0 0}
-}
-
-@keyframes ocrText{
+@keyframes srwTextGlow{
   0%,100%{
     text-shadow:
-      0 1px 0 rgba(95,12,5,.82),
-      0 0 3px rgba(255,255,255,.26),
-      0 0 6px rgba(255,176,74,.12);
+      1px 2px 0 #c82222,
+      2px 3px 0 #8f1515,
+      0 0 3px rgba(255,255,255,.35),
+      0 0 7px rgba(211,40,40,.18);
   }
   50%{
     text-shadow:
-      0 1px 0 rgba(95,12,5,.88),
-      0 0 5px rgba(255,255,255,.38),
-      0 0 8px rgba(200,25,32,.14);
+      1px 2px 0 #d32828,
+      2px 3px 0 #8f1515,
+      0 0 5px rgba(255,255,255,.52),
+      0 0 10px rgba(211,40,40,.26);
   }
+}
+
+@keyframes srwSparkle{
+  0%,100%{opacity:.45;transform:translateY(0) scale(.95)}
+  50%{opacity:1;transform:translateY(-1px) scale(1.08)}
+}
+
+@keyframes srwGoalGlow{
+  0%,100%{
+    box-shadow:
+      inset 0 0 9px rgba(255,255,255,.06),
+      0 0 8px rgba(15,107,63,.20),
+      0 0 12px rgba(255,215,107,.10);
+  }
+  50%{
+    box-shadow:
+      inset 0 0 12px rgba(255,255,255,.10),
+      0 0 12px rgba(15,107,63,.30),
+      0 0 18px rgba(255,215,107,.14);
+  }
+}
+
+html,
+body{
+  background:transparent !important;
 }
 
 body{
@@ -647,122 +653,153 @@ body{
   font-weight:700 !important;
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
-  -webkit-text-stroke:.85px rgba(92,14,7,.78);
+  -webkit-text-stroke:1.15px var(--srw-red-dark);
   paint-order:stroke fill;
-  letter-spacing:.015em !important;
+  letter-spacing:.012em !important;
   text-transform:uppercase !important;
-  animation:ocrText 3.2s ease-in-out infinite !important;
+  animation:srwTextGlow 3s ease-in-out infinite !important;
 }
+
+/* ========================= MVP ========================= */
 
 #container{
   position:relative;
-  overflow:hidden;
-  border-radius:28px;
-  padding:11px;
+  overflow:visible !important;
+  border-radius:0 !important;
+  padding:12px !important;
 
-  background:
-    linear-gradient(110deg,transparent 0 34%,rgba(255,255,255,.12) 48%,transparent 62%),
-    linear-gradient(
-      135deg,
-      #f39428 0%,
-      #f28a22 18%,
-      #e56d18 35%,
-      #df4b1f 52%,
-      #d92b24 68%,
-      #c81920 84%,
-      #a91117 100%
-    ) !important;
+  background:transparent !important;
+  background-color:transparent !important;
 
-  background-size:220% 100%,100% 100% !important;
-  border:1.5px solid rgba(255,255,255,.14) !important;
-
-  animation:
-    ocrGlow 4s ease-in-out infinite,
-    ocrSheen 13s ease-in-out infinite !important;
-}
-
-#container::before{
-  content:"";
-  position:absolute;
-  inset:5px;
-  z-index:0;
-  border-radius:22px;
-  border:1px solid rgba(255,255,255,.07) !important;
-  background:none !important;
+  border:none !important;
   box-shadow:none !important;
-  pointer-events:none;
 }
 
+#container::before,
 #container::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background:
-    linear-gradient(180deg,rgba(255,255,255,.07),transparent 28%);
+  display:none !important;
 }
 
 .title{
   position:relative;
   z-index:6;
-  min-height:50px;
-  border-radius:17px;
-  background:rgba(112,18,8,.12) !important;
-  border:1px solid rgba(255,255,255,.12) !important;
+  min-height:54px !important;
+  padding-top:10px !important;
+
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+
   font-size:30px !important;
+  line-height:1.05 !important;
+}
+
+.title::before{
+  content:"✦   ✦   ✦   ✦   ✦" !important;
+  display:block !important;
+
+  position:absolute !important;
+  left:7% !important;
+  right:7% !important;
+  top:-7px !important;
+
+  height:15px !important;
+
+  color:var(--srw-gold) !important;
+  font-family:Georgia,serif !important;
+  font-size:11px !important;
+  font-weight:700 !important;
+  letter-spacing:.55em !important;
+  text-align:center !important;
+
+  -webkit-text-stroke:0 !important;
+  text-shadow:
+    0 0 4px rgba(255,215,107,.75),
+    0 0 7px rgba(255,239,170,.35) !important;
+
+  animation:srwSparkle 2.7s ease-in-out infinite !important;
+  pointer-events:none !important;
 }
 
 .title::after{
-  height:3px !important;
+  content:"" !important;
+  display:block !important;
+
+  position:absolute !important;
+  left:9% !important;
+  right:9% !important;
+  bottom:0 !important;
+
+  height:2px !important;
+
   background:
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       transparent,
-      #ffb04a,
-      #f47c28,
-      #df3a25,
-      #c81920,
-      transparent
-    ) !important;
+      #8f1515,
+      #d32828,
+      #ffffff,
+      #d32828,
+      #8f1515,
+      transparent) !important;
+
   box-shadow:
-    0 0 5px rgba(255,176,74,.18),
-    0 0 7px rgba(200,25,32,.16) !important;
+    0 0 5px rgba(211,40,40,.24) !important;
 }
 
 .tip{
   position:relative;
-  z-index:6;
-  border-radius:15px;
-  background:rgba(112,18,8,.10) !important;
-  border:1px solid rgba(255,255,255,.08) !important;
+  z-index:5;
+
+  border-radius:10px !important;
+
+  background:rgba(255,255,255,.025) !important;
+  border:1px solid rgba(211,40,40,.10) !important;
+
+  box-shadow:none !important;
 }
 
 .tip::before{
-  width:4px !important;
+  width:3px !important;
+
   background:
-    linear-gradient(180deg,#ffb04a,#ef7b20,#d73522,#b4171a) !important;
-  box-shadow:0 0 6px rgba(216,52,34,.16) !important;
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #f6dada 35%,
+      #d32828 65%,
+      #8f1515 100%
+    ) !important;
+
+  box-shadow:
+    0 0 6px rgba(211,40,40,.16) !important;
 }
 
 .tip .name{
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
-  -webkit-text-stroke:.4px rgba(94,13,7,.72);
-  text-shadow:0 1px 0 rgba(94,13,7,.68) !important;
+  -webkit-text-stroke:.55px var(--srw-red-dark);
+
+  text-shadow:
+    1px 1px 0 var(--srw-red),
+    0 0 4px rgba(255,255,255,.18) !important;
 }
 
 .tip .amount,
 .rank-icon{
-  background:rgba(255,255,255,.09) !important;
-  border:1px solid rgba(255,255,255,.12) !important;
+  border-radius:9px !important;
+
+  background:rgba(211,40,40,.07) !important;
+  border:1px solid rgba(211,40,40,.12) !important;
+
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
-  -webkit-text-stroke:.3px rgba(94,13,7,.68);
-  text-shadow:0 1px 0 rgba(94,13,7,.60) !important;
+  -webkit-text-stroke:.4px var(--srw-red-dark);
+
+  text-shadow:
+    1px 1px 0 rgba(143,21,21,.72) !important;
 }
 
 .tip.mvp{
-  background:rgba(100,15,7,.15) !important;
-  border:1px solid rgba(255,255,255,.11) !important;
+  background:rgba(211,40,40,.04) !important;
+  border:1px solid rgba(211,40,40,.14) !important;
 }

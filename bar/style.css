@@ -1,11 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@600;700;800;900&display=swap');
 /* =========================================================
-   ORANGE -> CHRISTMAS RED
-   - Warm orange fading into true Christmas red
-   - White text
-   - Soft warm outline/glow, not yellow-dominant
-   - Cleaner holiday look
-   - GOAL remains centered and readable
+   SANTA RED & WHITE — TRANSPARENT CHRISTMAS THEME
+   Reference look:
+   - Fully transparent background
+   - Thick white lettering
+   - Christmas-red outline/extrusion
+   - Small festive gold sparkles above title
+   - GOAL fill uses evergreen Christmas green for contrast
 ========================================================= */
 
 /* ==========================================
@@ -538,95 +539,72 @@ body{
 }
 
 
-/* ===== ORANGE TO CHRISTMAS RED FINAL OVERRIDES ===== */
+/* ===== SANTA RED & WHITE FINAL OVERRIDES ===== */
+/* ========================= GOAL ========================= */
+
 :root{
-  --ocr-orange:#f28a22;
-  --ocr-orange2:#e56d18;
-  --ocr-red:#d92b24;
-  --ocr-xmas-red:#c81920;
-  --ocr-red-deep:#9f1117;
-  --ocr-warm:#ffb04a;
-  --ocr-white:#ffffff;
-  --ocr-deep:#681208;
+  --srw-white:#ffffff;
+  --srw-red:#d32828;
+  --srw-red-dark:#8f1515;
+  --srw-green:#0f6b3f;
+  --srw-green-dark:#07452a;
+  --srw-green-deep:#04321f;
+  --srw-gold:#ffd76b;
+  --srw-gold-2:#ffefaa;
 }
 
-@keyframes ocrGlow{
-  0%,100%{
-    box-shadow:
-      0 10px 24px rgba(110,24,8,.20),
-      0 0 8px rgba(255,176,74,.10),
-      0 0 10px rgba(200,25,32,.10),
-      inset 0 1px 0 rgba(255,255,255,.10);
-  }
-  50%{
-    box-shadow:
-      0 12px 28px rgba(110,24,8,.26),
-      0 0 13px rgba(255,176,74,.16),
-      0 0 18px rgba(200,25,32,.16),
-      inset 0 1px 0 rgba(255,255,255,.14);
-  }
-}
-
-@keyframes ocrSheen{
-  0%{background-position:-140% 0,0 0}
-  50%{background-position:140% 0,0 0}
-  100%{background-position:-140% 0,0 0}
-}
-
-@keyframes ocrText{
+@keyframes srwGoalTextGlow{
   0%,100%{
     text-shadow:
-      0 1px 0 rgba(95,12,5,.82),
-      0 0 3px rgba(255,255,255,.26),
-      0 0 6px rgba(255,176,74,.12);
+      1px 2px 0 #d32828,
+      2px 3px 0 #8f1515,
+      0 0 4px rgba(255,255,255,.34);
   }
   50%{
     text-shadow:
-      0 1px 0 rgba(95,12,5,.88),
-      0 0 5px rgba(255,255,255,.38),
-      0 0 8px rgba(200,25,32,.14);
+      1px 2px 0 #d32828,
+      2px 3px 0 #8f1515,
+      0 0 6px rgba(255,255,255,.52);
   }
 }
 
+@keyframes srwGoalFillGlow{
+  0%,100%{
+    box-shadow:
+      inset 0 0 9px rgba(255,255,255,.06),
+      0 0 8px rgba(15,107,63,.20),
+      0 0 12px rgba(255,215,107,.10);
+  }
+  50%{
+    box-shadow:
+      inset 0 0 12px rgba(255,255,255,.10),
+      0 0 12px rgba(15,107,63,.30),
+      0 0 18px rgba(255,215,107,.14);
+  }
+}
+
+html,
 body{
-  color:#fff;
-  font-family:'Inter',Arial,sans-serif;
-}
-
-.title,
-.goal-title,
-.timer-title{
-  font-family:'Fredoka','Arial Rounded MT Bold',Arial,sans-serif !important;
-  font-weight:700 !important;
-  color:#fff !important;
-  -webkit-text-fill-color:#fff !important;
-  -webkit-text-stroke:.85px rgba(92,14,7,.78);
-  paint-order:stroke fill;
-  letter-spacing:.015em !important;
-  text-transform:uppercase !important;
-  animation:ocrText 3.2s ease-in-out infinite !important;
+  background:transparent !important;
 }
 
 #goal-wrapper{
   position:relative !important;
   isolation:isolate !important;
+
   width:82px !important;
-  overflow:hidden !important;
-  border-radius:29px !important;
 
-  background:
-    linear-gradient(
-      180deg,
-      #f39428 0%,
-      #ef7b20 22%,
-      #df4b1f 42%,
-      #d92b24 62%,
-      #c81920 82%,
-      #9f1117 100%
-    ) !important;
+  overflow:visible !important;
 
-  border:1.5px solid rgba(255,255,255,.14) !important;
-  animation:ocrGlow 4s ease-in-out infinite !important;
+  border-radius:18px !important;
+
+  background:transparent !important;
+  background-color:transparent !important;
+
+  border:1px solid rgba(211,40,40,.12) !important;
+
+  box-shadow:
+    0 0 6px rgba(211,40,40,.05) !important;
 }
 
 #goal-wrapper::before{
@@ -634,140 +612,170 @@ body{
   position:absolute !important;
   inset:4px !important;
   z-index:4 !important;
-  border-radius:24px !important;
-  border:1px solid rgba(255,255,255,.07) !important;
-  background:none !important;
+
+  border-radius:14px !important;
+
+  border:1px solid rgba(255,255,255,.035) !important;
+
+  background:transparent !important;
   box-shadow:none !important;
+
   pointer-events:none !important;
 }
 
 #goal-wrapper::after{
-  content:"";
-  position:absolute !important;
-  left:10px !important;
-  right:10px !important;
-  bottom:-18px !important;
-  height:40px !important;
-  z-index:1 !important;
-  border-radius:999px !important;
-  background:
-    radial-gradient(
-      ellipse at center,
-      rgba(200,25,32,.22) 0%,
-      rgba(229,109,24,.08) 50%,
-      transparent 76%
-    ) !important;
-  filter:blur(10px) !important;
-  opacity:.55 !important;
-  pointer-events:none !important;
+  display:none !important;
 }
 
+/* Evergreen fill chosen to contrast with the white/red typography */
 #bar-fill{
   position:absolute !important;
+
   left:0 !important;
   bottom:0 !important;
+
   z-index:2 !important;
+
   width:100% !important;
-  border-radius:0 0 28px 28px !important;
+
+  border-radius:0 0 17px 17px !important;
 
   background:
     linear-gradient(
       180deg,
-      #ff9b35 0%,
-      #ef7b20 24%,
-      #e95a20 44%,
-      #db3822 64%,
-      #c81920 84%,
-      #a51117 100%
+      #1b8a55 0%,
+      #0f6b3f 32%,
+      #0a5734 58%,
+      #07452a 80%,
+      #04321f 100%
     ) !important;
 
-  box-shadow:
-    inset 5px 0 9px rgba(255,255,255,.07),
-    inset -5px 0 9px rgba(100,15,7,.10),
-    0 -2px 9px rgba(200,25,32,.14) !important;
+  animation:srwGoalFillGlow 3.2s ease-in-out infinite !important;
 }
 
 #bar-fill::before{
   height:5px !important;
+
   background:
-    linear-gradient(90deg,#ffb04a,#f47c28,#df3a25,#c81920) !important;
+    linear-gradient(
+      90deg,
+      #ffefaa,
+      #ffd76b,
+      #ffffff,
+      #ffd76b,
+      #ffefaa
+    ) !important;
+
   box-shadow:
-    0 0 6px rgba(255,176,74,.24),
-    0 0 9px rgba(200,25,32,.18) !important;
+    0 0 7px rgba(255,215,107,.72),
+    0 0 11px rgba(15,107,63,.24) !important;
 }
 
 #bar-fill::after{
-  background:#ffb04a !important;
-  box-shadow:0 0 5px rgba(255,176,74,.35) !important;
+  background:#ffd76b !important;
+
+  box-shadow:
+    0 0 6px rgba(255,215,107,.62) !important;
 }
 
 .goal-label{
   position:absolute !important;
   inset:0 !important;
   z-index:10 !important;
+
   display:block !important;
   pointer-events:none !important;
 }
 
 .goal-title{
   position:absolute !important;
+
   top:50% !important;
   left:50% !important;
+
   z-index:12 !important;
-  transform:translate(-50%,-50%) rotate(-90deg) !important;
+
+  transform:
+    translate(-50%,-50%)
+    rotate(-90deg) !important;
+
   transform-origin:center !important;
+
   min-width:max-content !important;
+
   margin:0 !important;
-  padding:8px 14px 9px !important;
-  border-radius:12px !important;
-  background:rgba(95,14,7,.18) !important;
-  border:1px solid rgba(255,255,255,.12) !important;
+  padding:7px 12px 8px !important;
+
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+
+  font-family:'Fredoka','Arial Rounded MT Bold',Arial,sans-serif !important;
   font-size:22px !important;
+  font-weight:700 !important;
   line-height:1 !important;
-  white-space:nowrap !important;
-  text-align:center !important;
+  letter-spacing:.012em !important;
+
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
-  -webkit-text-stroke:.85px rgba(92,14,7,.78) !important;
+
+  -webkit-text-stroke:1.15px var(--srw-red-dark) !important;
+  paint-order:stroke fill !important;
+
+  text-shadow:
+    1px 2px 0 var(--srw-red),
+    2px 3px 0 var(--srw-red-dark),
+    0 0 4px rgba(255,255,255,.34) !important;
+
+  white-space:nowrap !important;
+  text-align:center !important;
+
+  animation:srwGoalTextGlow 3s ease-in-out infinite !important;
 }
 
-.goal-title::before{
-  display:none !important;
-}
-
+.goal-title::before,
 .goal-title::after{
-  content:"" !important;
-  position:absolute !important;
-  left:14% !important;
-  right:14% !important;
-  bottom:4px !important;
-  height:3px !important;
-  background:
-    linear-gradient(90deg,transparent,#ffb04a,#e95a20,#c81920,transparent) !important;
-  box-shadow:none !important;
+  display:none !important;
 }
 
 .goal-amount{
   position:absolute !important;
+
   left:50% !important;
   bottom:42px !important;
+
   z-index:13 !important;
-  transform:translateX(-50%) rotate(-90deg) !important;
+
+  transform:
+    translateX(-50%)
+    rotate(-90deg) !important;
+
   transform-origin:center !important;
+
   min-width:max-content !important;
+
   margin:0 !important;
-  padding:8px 13px 9px !important;
-  border-radius:12px !important;
-  background:rgba(95,14,7,.20) !important;
-  border:1px solid rgba(255,255,255,.12) !important;
-  color:#fff !important;
-  -webkit-text-fill-color:#fff !important;
-  -webkit-text-stroke:.45px rgba(92,14,7,.74) !important;
+  padding:7px 11px 8px !important;
+
+  background:rgba(4,50,31,.24) !important;
+  border:1px solid rgba(255,215,107,.12) !important;
+  border-radius:9px !important;
+
   font-family:'Inter',Arial,sans-serif !important;
   font-size:19px !important;
   font-weight:900 !important;
   line-height:1 !important;
-  text-shadow:0 1px 0 rgba(92,14,7,.72) !important;
+
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+
+  -webkit-text-stroke:.5px var(--srw-red-dark) !important;
+  paint-order:stroke fill !important;
+
+  text-shadow:
+    1px 1px 0 var(--srw-red),
+    0 0 3px rgba(255,255,255,.20) !important;
+
   white-space:nowrap !important;
   text-align:center !important;
 }
