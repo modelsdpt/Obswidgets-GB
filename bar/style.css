@@ -1,12 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@600;700;800;900&display=swap');
 /* =========================================================
-   SANTA RED & WHITE — TRANSPARENT CHRISTMAS THEME
-   Reference look:
-   - Fully transparent background
-   - Thick white lettering
-   - Christmas-red outline/extrusion
-   - Small festive gold sparkles above title
-   - GOAL fill uses evergreen Christmas green for contrast
+   FROSTED ICE CHRISTMAS
+   - Transparent background
+   - Frosted / icy Christmas lettering
+   - Cold blue-white sparkle glow
+   - GOAL fill uses the same icy palette
+   - GOAL text uses a darker icy contrast color
 ========================================================= */
 
 /* ==========================================
@@ -539,247 +538,185 @@ body{
 }
 
 
-/* ===== SANTA RED & WHITE FINAL OVERRIDES ===== */
-/* ========================= GOAL ========================= */
-
+/* ===== FROSTED ICE CHRISTMAS FINAL OVERRIDES ===== */
 :root{
-  --srw-white:#ffffff;
-  --srw-red:#d32828;
-  --srw-red-dark:#8f1515;
-  --srw-green:#0f6b3f;
-  --srw-green-dark:#07452a;
-  --srw-green-deep:#04321f;
-  --srw-gold:#ffd76b;
-  --srw-gold-2:#ffefaa;
+  --fic-white:#ffffff;
+  --fic-ice:#eaffff;
+  --fic-blue:#baf4ff;
+  --fic-cyan:#7fe7ff;
+  --fic-cyan-2:#49d4ff;
+  --fic-blue-deep:#179ad1;
+  --fic-navy:#0d3550;
+  --fic-navy-2:#123f5e;
+  --fic-shadow:#06263a;
 }
 
-@keyframes srwGoalTextGlow{
-  0%,100%{
-    text-shadow:
-      1px 2px 0 #d32828,
-      2px 3px 0 #8f1515,
-      0 0 4px rgba(255,255,255,.34);
-  }
-  50%{
-    text-shadow:
-      1px 2px 0 #d32828,
-      2px 3px 0 #8f1515,
-      0 0 6px rgba(255,255,255,.52);
-  }
-}
-
-@keyframes srwGoalFillGlow{
+@keyframes ficGoalGlow{
   0%,100%{
     box-shadow:
-      inset 0 0 9px rgba(255,255,255,.06),
-      0 0 8px rgba(15,107,63,.20),
-      0 0 12px rgba(255,215,107,.10);
+      inset 0 0 10px rgba(255,255,255,.10),
+      0 0 8px rgba(127,231,255,.28),
+      0 0 14px rgba(73,212,255,.18);
   }
   50%{
     box-shadow:
-      inset 0 0 12px rgba(255,255,255,.10),
-      0 0 12px rgba(15,107,63,.30),
-      0 0 18px rgba(255,215,107,.14);
+      inset 0 0 14px rgba(255,255,255,.16),
+      0 0 12px rgba(127,231,255,.42),
+      0 0 20px rgba(73,212,255,.24);
   }
 }
-
+@keyframes ficGoalText{
+  0%,100%{
+    text-shadow:
+      0 0 4px rgba(255,255,255,.14),
+      0 0 8px rgba(127,231,255,.16);
+  }
+  50%{
+    text-shadow:
+      0 0 6px rgba(255,255,255,.22),
+      0 0 10px rgba(127,231,255,.22);
+  }
+}
 html,
 body{
   background:transparent !important;
 }
-
 #goal-wrapper{
   position:relative !important;
   isolation:isolate !important;
-
   width:82px !important;
-
   overflow:visible !important;
-
   border-radius:18px !important;
-
   background:transparent !important;
   background-color:transparent !important;
-
-  border:1px solid rgba(211,40,40,.12) !important;
-
+  border:1px solid rgba(127,231,255,.13) !important;
   box-shadow:
-    0 0 6px rgba(211,40,40,.05) !important;
+    0 0 6px rgba(127,231,255,.05) !important;
 }
-
 #goal-wrapper::before{
   content:"";
   position:absolute !important;
   inset:4px !important;
   z-index:4 !important;
-
   border-radius:14px !important;
-
-  border:1px solid rgba(255,255,255,.035) !important;
-
+  border:1px solid rgba(255,255,255,.04) !important;
   background:transparent !important;
   box-shadow:none !important;
-
   pointer-events:none !important;
 }
-
 #goal-wrapper::after{
   display:none !important;
 }
-
-/* Evergreen fill chosen to contrast with the white/red typography */
 #bar-fill{
   position:absolute !important;
-
   left:0 !important;
   bottom:0 !important;
-
   z-index:2 !important;
-
   width:100% !important;
-
   border-radius:0 0 17px 17px !important;
-
   background:
     linear-gradient(
       180deg,
-      #1b8a55 0%,
-      #0f6b3f 32%,
-      #0a5734 58%,
-      #07452a 80%,
-      #04321f 100%
+      #ffffff 0%,
+      #eaffff 14%,
+      #baf4ff 34%,
+      #7fe7ff 58%,
+      #49d4ff 80%,
+      #179ad1 100%
     ) !important;
-
-  animation:srwGoalFillGlow 3.2s ease-in-out infinite !important;
+  animation:ficGoalGlow 3.1s ease-in-out infinite !important;
 }
-
 #bar-fill::before{
   height:5px !important;
-
   background:
     linear-gradient(
       90deg,
-      #ffefaa,
-      #ffd76b,
       #ffffff,
-      #ffd76b,
-      #ffefaa
+      #dffcff,
+      #7fe7ff,
+      #dffcff,
+      #ffffff
     ) !important;
-
   box-shadow:
-    0 0 7px rgba(255,215,107,.72),
-    0 0 11px rgba(15,107,63,.24) !important;
+    0 0 7px rgba(255,255,255,.60),
+    0 0 11px rgba(127,231,255,.40) !important;
 }
-
 #bar-fill::after{
-  background:#ffd76b !important;
-
+  background:#eaffff !important;
   box-shadow:
-    0 0 6px rgba(255,215,107,.62) !important;
+    0 0 6px rgba(127,231,255,.55) !important;
 }
-
 .goal-label{
   position:absolute !important;
   inset:0 !important;
   z-index:10 !important;
-
   display:block !important;
   pointer-events:none !important;
 }
-
 .goal-title{
   position:absolute !important;
-
   top:50% !important;
   left:50% !important;
-
   z-index:12 !important;
-
   transform:
     translate(-50%,-50%)
     rotate(-90deg) !important;
-
   transform-origin:center !important;
-
   min-width:max-content !important;
-
   margin:0 !important;
   padding:7px 12px 8px !important;
-
-  background:transparent !important;
-  border:none !important;
+  background:rgba(234,255,255,.08) !important;
+  border:1px solid rgba(127,231,255,.10) !important;
+  border-radius:9px !important;
   box-shadow:none !important;
-
   font-family:'Fredoka','Arial Rounded MT Bold',Arial,sans-serif !important;
   font-size:22px !important;
   font-weight:700 !important;
   line-height:1 !important;
-  letter-spacing:.012em !important;
-
-  color:#fff !important;
-  -webkit-text-fill-color:#fff !important;
-
-  -webkit-text-stroke:1.15px var(--srw-red-dark) !important;
+  letter-spacing:.01em !important;
+  color:#103c58 !important;
+  -webkit-text-fill-color:#103c58 !important;
+  -webkit-text-stroke:.55px #effcff !important;
   paint-order:stroke fill !important;
-
   text-shadow:
-    1px 2px 0 var(--srw-red),
-    2px 3px 0 var(--srw-red-dark),
-    0 0 4px rgba(255,255,255,.34) !important;
-
+    0 0 4px rgba(255,255,255,.18),
+    0 0 8px rgba(127,231,255,.16) !important;
   white-space:nowrap !important;
   text-align:center !important;
-
-  animation:srwGoalTextGlow 3s ease-in-out infinite !important;
+  animation:ficGoalText 3s ease-in-out infinite !important;
 }
-
 .goal-title::before,
 .goal-title::after{
   display:none !important;
 }
-
 .goal-amount{
   position:absolute !important;
-
   left:50% !important;
   bottom:42px !important;
-
   z-index:13 !important;
-
   transform:
     translateX(-50%)
     rotate(-90deg) !important;
-
   transform-origin:center !important;
-
   min-width:max-content !important;
-
   margin:0 !important;
   padding:7px 11px 8px !important;
-
-  background:rgba(4,50,31,.24) !important;
-  border:1px solid rgba(255,215,107,.12) !important;
+  background:rgba(234,255,255,.14) !important;
+  border:1px solid rgba(127,231,255,.12) !important;
   border-radius:9px !important;
-
   font-family:'Inter',Arial,sans-serif !important;
   font-size:19px !important;
   font-weight:900 !important;
   line-height:1 !important;
-
-  color:#fff !important;
-  -webkit-text-fill-color:#fff !important;
-
-  -webkit-text-stroke:.5px var(--srw-red-dark) !important;
+  color:#103c58 !important;
+  -webkit-text-fill-color:#103c58 !important;
+  -webkit-text-stroke:.35px #effcff !important;
   paint-order:stroke fill !important;
-
   text-shadow:
-    1px 1px 0 var(--srw-red),
-    0 0 3px rgba(255,255,255,.20) !important;
-
+    0 0 3px rgba(255,255,255,.16) !important;
   white-space:nowrap !important;
   text-align:center !important;
 }
-
 .goal-amount::before,
 .goal-amount::after{
   display:none !important;
